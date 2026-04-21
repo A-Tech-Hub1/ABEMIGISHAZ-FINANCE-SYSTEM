@@ -631,3 +631,8 @@
 2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
 2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
 2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20260421_214628.zip
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 19, Max: 30
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
