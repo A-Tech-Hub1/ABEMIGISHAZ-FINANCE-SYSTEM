@@ -1,0 +1,59 @@
+{
+  "export_info": {
+    "generated_at": "2025-09-04T23:33:54.084595",
+    "analysis_period_days": 1,
+    "system": "ABEMIGISHAZ Session Analytics"
+  },
+  "session_metrics": {
+    "total_sessions": 2,
+    "timeout_sessions": 1,
+    "average_duration_seconds": 2700.0,
+    "average_duration_minutes": 45.0,
+    "peak_concurrent_users": 2,
+    "most_active_hours": [
+      23
+    ]
+  },
+  "user_patterns": {
+    "testuser1": {
+      "total_logins": 1,
+      "total_session_time": 1800,
+      "total_timeouts": 0,
+      "total_extensions": 1,
+      "last_seen": "2025-09-04T23:33:54.009396",
+      "avg_session_time": 1800.0
+    },
+    "testuser2": {
+      "total_logins": 1,
+      "total_session_time": 3600,
+      "total_timeouts": 1,
+      "total_extensions": 0,
+      "last_seen": "2025-09-04T23:33:54.062064",
+      "avg_session_time": 3600.0
+    }
+  },
+  "optimization_report": {
+    "analysis_period": "30 days",
+    "total_sessions_analyzed": 2,
+    "timeout_rate_percent": 50.0,
+    "average_session_minutes": 45.0,
+    "peak_concurrent_users": 2,
+    "recommendations": [
+      {
+        "type": "high_timeout_rate",
+        "message": "High timeout rate (50.0%). Consider increasing session timeout.",
+        "priority": "high"
+      },
+      {
+        "type": "peak_hours",
+        "message": "Peak activity at 23:00. Monitor session load during this time.",
+        "priority": "info"
+      }
+    ],
+    "user_patterns_summary": {
+      "total_unique_users": 2,
+      "most_active_user": "testuser1",
+      "users_with_timeouts": 1
+    }
+  }
+}

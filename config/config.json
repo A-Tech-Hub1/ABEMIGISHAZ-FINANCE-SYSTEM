@@ -1,0 +1,30 @@
+{
+  "system": {
+    "name": "ABEMIGISHAZ Financial Management System",
+    "version": "1.0",
+    "developer": "Your Name",
+    "currency": "$",
+    "date_format": "YYYY-MM-DD"
+  },
+  "database": {
+    "path": "data/abemigishaz.db",
+    "backup_enabled": true,
+    "backup_frequency": "daily"
+  },
+  "reports": {
+    "default_format": "txt",
+    "auto_save": true,
+    "output_directory": "reports"
+  },
+  "receipts": {
+    "auto_print": false,
+    "auto_save": true,
+    "output_directory": "receipts",
+    "include_logo": false
+  },
+  "ui": {
+    "theme": "default",
+    "show_currency_symbol": true,
+    "decimal_places": 2
+  }
+}

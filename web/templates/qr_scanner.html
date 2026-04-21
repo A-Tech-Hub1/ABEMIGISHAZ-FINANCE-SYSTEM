@@ -1,0 +1,684 @@
+{% extends "base.html" %}
+
+{% block title %}QR Code Scanner - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>
+                <i class="fas fa-qrcode me-2"></i>
+                QR Code Scanner
+            </h1>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-camera me-2"></i>
+                    Scan Receipt QR Code
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Scanner Interface -->
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="scanner-container">
+                            <div id="scanner" class="scanner-viewport">
+                                <video id="video" autoplay playsinline></video>
+                                <div class="scanner-overlay">
+                                    <div class="scan-area">
+                                        <div class="scan-corners">
+                                            <div class="corner top-left"></div>
+                                            <div class="corner top-right"></div>
+                                            <div class="corner bottom-left"></div>
+                                            <div class="corner bottom-right"></div>
+                                        </div>
+                                        <div class="scan-instructions">
+                                            <p class="text-white text-center mt-3">
+                                                <i class="fas fa-crosshairs me-2"></i>
+                                                Position QR code within the frame
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Camera Controls -->
+                            <div class="camera-controls mt-3 text-center">
+                                <button id="startCamera" class="btn btn-success me-2">
+                                    <i class="fas fa-play me-2"></i>Start Camera
+                                </button>
+                                <button id="stopCamera" class="btn btn-danger me-2" disabled>
+                                    <i class="fas fa-stop me-2"></i>Stop Camera
+                                </button>
+                                <button id="switchCamera" class="btn btn-info" disabled>
+                                    <i class="fas fa-sync-alt me-2"></i>Switch Camera
+                                </button>
+                            </div>
+                            
+                            <!-- Manual Input Alternative -->
+                            <div class="manual-input mt-4">
+                                <hr>
+                                <h6><i class="fas fa-keyboard me-2"></i>Manual QR Data Entry</h6>
+                                <div class="row">
+                                    <div class="col-10">
+                                        <textarea id="manualQRData" class="form-control" rows="3" 
+                                                  placeholder="Paste QR code data here or type receipt number"></textarea>
+                                    </div>
+                                    <div class="col-2">
+                                        <button id="processManualData" class="btn btn-primary w-100">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Results Panel -->
+                    <div class="col-md-4">
+                        <div class="results-panel">
+                            <h6><i class="fas fa-clipboard-check me-2"></i>Scan Results</h6>
+                            
+                            <div id="scanStatus" class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Ready to scan QR codes
+                            </div>
+                            
+                            <div id="scanResults" class="scan-results d-none">
+                                <div class="result-header">
+                                    <h6 class="text-success">
+                                        <i class="fas fa-check-circle me-2"></i>QR Code Verified
+                                    </h6>
+                                </div>
+                                
+                                <div class="result-details">
+                                    <div class="detail-row">
+                                        <strong>Receipt #:</strong>
+                                        <span id="resultReceiptNumber"></span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Amount:</strong>
+                                        <span id="resultAmount"></span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Type:</strong>
+                                        <span id="resultType"></span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Date:</strong>
+                                        <span id="resultDate"></span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Category:</strong>
+                                        <span id="resultCategory"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="result-actions mt-3">
+                                    <button id="viewFullReceipt" class="btn btn-primary btn-sm me-2">
+                                        <i class="fas fa-receipt me-1"></i>View Receipt
+                                    </button>
+                                    <button id="verifyReceipt" class="btn btn-success btn-sm">
+                                        <i class="fas fa-shield-alt me-1"></i>Verify
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Scan History -->
+                            <div class="scan-history mt-4">
+                                <h6><i class="fas fa-history me-2"></i>Recent Scans</h6>
+                                <div id="scanHistoryList" class="scan-history-list">
+                                    <small class="text-muted">No recent scans</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Instructions Modal -->
+<div class="modal fade" id="instructionsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-question-circle text-info me-2"></i>
+                    QR Code Scanner Instructions
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-mobile-alt me-2"></i>Using Your Camera</h6>
+                        <ol>
+                            <li>Click "Start Camera" to enable your device camera</li>
+                            <li>Allow camera permissions when prompted</li>
+                            <li>Point camera at the QR code on the receipt</li>
+                            <li>Keep the QR code within the scanning frame</li>
+                            <li>The scanner will automatically detect and process the code</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-keyboard me-2"></i>Manual Entry</h6>
+                        <ol>
+                            <li>If camera scanning doesn't work, use manual entry</li>
+                            <li>Copy the QR code data or type the receipt number</li>
+                            <li>Paste into the text area</li>
+                            <li>Click the search button to process</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mt-3">
+                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Camera Permissions</h6>
+                    <p class="mb-0">
+                        Your browser may ask for camera permissions. Please allow access to use the QR scanner. 
+                        If you deny permissions, you can still use the manual entry method.
+                    </p>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <h6><i class="fas fa-shield-alt me-2"></i>Privacy Notice</h6>
+                    <p class="mb-0">
+                        All QR code scanning is done locally in your browser. No camera data is transmitted to servers. 
+                        Only the decoded QR data is sent for verification.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.scanner-container {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #dee2e6;
+}
+
+.scanner-viewport {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: #000;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scanner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.scan-area {
+    width: 250px;
+    height: 250px;
+    position: relative;
+}
+
+.scan-corners {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 3px solid #28a745;
+}
+
+.corner.top-left {
+    top: 0;
+    left: 0;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner.top-right {
+    top: 0;
+    right: 0;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner.bottom-left {
+    bottom: 0;
+    left: 0;
+    border-right: none;
+    border-top: none;
+}
+
+.corner.bottom-right {
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+}
+
+.scan-instructions {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    right: 0;
+}
+
+.results-panel {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #dee2e6;
+    height: fit-content;
+}
+
+.scan-results {
+    background: #fff;
+    border: 1px solid #28a745;
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.result-details .detail-row {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.result-details .detail-row:last-child {
+    border-bottom: none;
+}
+
+.scan-history-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background: #e9ecef;
+}
+
+.camera-controls .btn {
+    min-width: 120px;
+}
+
+@media (max-width: 768px) {
+    .scanner-viewport {
+        height: 300px;
+    }
+    
+    .scan-area {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .camera-controls .btn {
+        min-width: 100px;
+        margin-bottom: 0.5rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+class QRScanner {
+    constructor() {
+        this.video = document.getElementById('video');
+        this.canvas = document.createElement('canvas');
+        this.context = this.canvas.getContext('2d');
+        this.scanning = false;
+        this.stream = null;
+        this.scanHistory = [];
+        this.currentDeviceId = null;
+        this.devices = [];
+        
+        this.initializeElements();
+        this.bindEvents();
+        this.loadScanHistory();
+    }
+    
+    initializeElements() {
+        this.startBtn = document.getElementById('startCamera');
+        this.stopBtn = document.getElementById('stopCamera');
+        this.switchBtn = document.getElementById('switchCamera');
+        this.manualInput = document.getElementById('manualQRData');
+        this.processBtn = document.getElementById('processManualData');
+        this.statusDiv = document.getElementById('scanStatus');
+        this.resultsDiv = document.getElementById('scanResults');
+    }
+    
+    bindEvents() {
+        this.startBtn.addEventListener('click', () => this.startScanning());
+        this.stopBtn.addEventListener('click', () => this.stopScanning());
+        this.switchBtn.addEventListener('click', () => this.switchCamera());
+        this.processBtn.addEventListener('click', () => this.processManualData());
+        
+        // Show instructions on page load
+        setTimeout(() => {
+            if (!localStorage.getItem('qr_scanner_instructions_shown')) {
+                const modal = new bootstrap.Modal(document.getElementById('instructionsModal'));
+                modal.show();
+                localStorage.setItem('qr_scanner_instructions_shown', 'true');
+            }
+        }, 1000);
+    }
+    
+    async startScanning() {
+        try {
+            // Get camera devices
+            await this.getCameraDevices();
+            
+            // Request camera access
+            const constraints = {
+                video: {
+                    facingMode: 'environment', // Prefer back camera
+                    width: { ideal: 640 },
+                    height: { ideal: 480 }
+                }
+            };
+            
+            if (this.currentDeviceId) {
+                constraints.video.deviceId = { exact: this.currentDeviceId };
+            }
+            
+            this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+            this.video.srcObject = this.stream;
+            
+            // Start scanning loop
+            this.scanning = true;
+            this.updateStatus('Camera started. Point at QR code to scan.', 'info');
+            this.scanLoop();
+            
+            // Update button states
+            this.startBtn.disabled = true;
+            this.stopBtn.disabled = false;
+            this.switchBtn.disabled = this.devices.length <= 1;
+            
+        } catch (error) {
+            console.error('Camera access error:', error);
+            this.updateStatus('Camera access denied or not available. Use manual entry below.', 'warning');
+        }
+    }
+    
+    stopScanning() {
+        this.scanning = false;
+        
+        if (this.stream) {
+            this.stream.getTracks().forEach(track => track.stop());
+            this.stream = null;
+        }
+        
+        this.video.srcObject = null;
+        this.updateStatus('Camera stopped.', 'secondary');
+        
+        // Update button states
+        this.startBtn.disabled = false;
+        this.stopBtn.disabled = true;
+        this.switchBtn.disabled = true;
+    }
+    
+    async getCameraDevices() {
+        try {
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            this.devices = devices.filter(device => device.kind === 'videoinput');
+        } catch (error) {
+            console.error('Error enumerating devices:', error);
+        }
+    }
+    
+    async switchCamera() {
+        if (this.devices.length <= 1) return;
+        
+        const currentIndex = this.devices.findIndex(device => device.deviceId === this.currentDeviceId);
+        const nextIndex = (currentIndex + 1) % this.devices.length;
+        this.currentDeviceId = this.devices[nextIndex].deviceId;
+        
+        // Restart with new camera
+        if (this.scanning) {
+            this.stopScanning();
+            await new Promise(resolve => setTimeout(resolve, 500)); // Brief pause
+            this.startScanning();
+        }
+    }
+    
+    scanLoop() {
+        if (!this.scanning) return;
+        
+        if (this.video.readyState === this.video.HAVE_ENOUGH_DATA) {
+            this.canvas.width = this.video.videoWidth;
+            this.canvas.height = this.video.videoHeight;
+            this.context.drawImage(this.video, 0, 0);
+            
+            const imageData = this.context.getImageData(0, 0, this.canvas.width, this.canvas.height);
+            
+            // Here you would integrate with a QR code library like jsQR
+            // For now, we'll simulate QR detection
+            this.simulateQRDetection(imageData);
+        }
+        
+        requestAnimationFrame(() => this.scanLoop());
+    }
+    
+    simulateQRDetection(imageData) {
+        // This is a placeholder - in a real implementation, you'd use jsQR or similar
+        // For testing, we'll detect based on manual input being filled
+        const manualData = this.manualInput.value.trim();
+        if (manualData && !this.lastProcessedData) {
+            this.processQRData(manualData);
+            this.lastProcessedData = manualData;
+        }
+    }
+    
+    async processManualData() {
+        const data = this.manualInput.value.trim();
+        if (!data) {
+            this.updateStatus('Please enter QR data or receipt number.', 'warning');
+            return;
+        }
+        
+        await this.processQRData(data);
+    }
+    
+    async processQRData(data) {
+        this.updateStatus('Processing QR code...', 'info');
+        
+        try {
+            let qrData;
+            
+            // Check if it's JSON QR data or just a receipt number
+            try {
+                qrData = JSON.parse(data);
+            } catch {
+                // Treat as receipt number
+                const receiptMatch = data.match(/ABEM-\d{8}-\d{3}/);
+                if (receiptMatch) {
+                    // Redirect to verification page
+                    window.open(`/verify-receipt/${receiptMatch[0]}`, '_blank');
+                    this.updateStatus('Opened receipt verification in new tab.', 'success');
+                    return;
+                }
+                
+                this.updateStatus('Invalid QR code format.', 'danger');
+                return;
+            }
+            
+            // Verify QR data via API
+            const response = await fetch('/api/scan-qr', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ qr_data: data })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                this.displayResults(result.data);
+                this.addToHistory(result.data);
+                this.updateStatus('QR code verified successfully!', 'success');
+            } else {
+                this.updateStatus(`Verification failed: ${result.error}`, 'danger');
+            }
+            
+        } catch (error) {
+            console.error('QR processing error:', error);
+            this.updateStatus('Error processing QR code.', 'danger');
+        }
+    }
+    
+    displayResults(data) {
+        const transaction = data.transaction;
+        
+        document.getElementById('resultReceiptNumber').textContent = transaction.receipt_number;
+        document.getElementById('resultAmount').textContent = `$${parseFloat(transaction.amount).toFixed(2)}`;
+        document.getElementById('resultType').innerHTML = `
+            <span class="badge bg-${transaction.type === 'income' ? 'success' : 'danger'}">
+                ${transaction.type.toUpperCase()}
+            </span>
+        `;
+        document.getElementById('resultDate').textContent = transaction.date;
+        document.getElementById('resultCategory').textContent = transaction.category || 'N/A';
+        
+        // Set up action buttons
+        const viewBtn = document.getElementById('viewFullReceipt');
+        const verifyBtn = document.getElementById('verifyReceipt');
+        
+        viewBtn.onclick = () => window.open(`/receipt/${transaction.id}`, '_blank');
+        verifyBtn.onclick = () => window.open(`/verify-receipt/${transaction.receipt_number}`, '_blank');
+        
+        // Show results
+        this.resultsDiv.classList.remove('d-none');
+    }
+    
+    addToHistory(data) {
+        const historyItem = {
+            timestamp: new Date().toISOString(),
+            receipt_number: data.transaction.receipt_number,
+            amount: data.transaction.amount,
+            type: data.transaction.type,
+            transaction_id: data.transaction.id
+        };
+        
+        this.scanHistory.unshift(historyItem);
+        if (this.scanHistory.length > 10) {
+            this.scanHistory = this.scanHistory.slice(0, 10);
+        }
+        
+        this.updateHistoryDisplay();
+        this.saveScanHistory();
+    }
+    
+    updateHistoryDisplay() {
+        const historyList = document.getElementById('scanHistoryList');
+        
+        if (this.scanHistory.length === 0) {
+            historyList.innerHTML = '<small class="text-muted">No recent scans</small>';
+            return;
+        }
+        
+        historyList.innerHTML = this.scanHistory.map(item => `
+            <div class="history-item" onclick="window.open('/receipt/${item.transaction_id}', '_blank')">
+                <div class="fw-bold">${item.receipt_number}</div>
+                <div class="text-muted small">
+                    $${parseFloat(item.amount).toFixed(2)} • ${item.type} • 
+                    ${new Date(item.timestamp).toLocaleDateString()}
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    loadScanHistory() {
+        const saved = localStorage.getItem('qr_scan_history');
+        if (saved) {
+            try {
+                this.scanHistory = JSON.parse(saved);
+                this.updateHistoryDisplay();
+            } catch (error) {
+                console.error('Error loading scan history:', error);
+            }
+        }
+    }
+    
+    saveScanHistory() {
+        try {
+            localStorage.setItem('qr_scan_history', JSON.stringify(this.scanHistory));
+        } catch (error) {
+            console.error('Error saving scan history:', error);
+        }
+    }
+    
+    updateStatus(message, type = 'info') {
+        this.statusDiv.className = `alert alert-${type}`;
+        this.statusDiv.innerHTML = `
+            <i class="fas fa-${this.getStatusIcon(type)} me-2"></i>
+            ${message}
+        `;
+    }
+    
+    getStatusIcon(type) {
+        const icons = {
+            'info': 'info-circle',
+            'success': 'check-circle',
+            'warning': 'exclamation-triangle',
+            'danger': 'times-circle',
+            'secondary': 'pause-circle'
+        };
+        return icons[type] || 'info-circle';
+    }
+}
+
+// Initialize scanner when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    new QRScanner();
+});
+</script>
+{% endblock %}

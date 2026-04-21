@@ -1,0 +1,633 @@
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Created backup directory: backups
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | No previous backups found, backup needed
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250831_184723
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250831_184723.zip
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 1, Max: 30
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-08-31 18:47:23 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-08-31 18:48:47 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:48:47 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:48:47 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-08-31 18:50:40 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:50:40 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:50:40 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-08-31 18:52:00 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:52:00 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:52:00 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-08-31 18:54:20 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:54:20 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:54:49 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:54:49 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:54:49 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-08-31 18:56:37 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:56:37 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:57:46 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:57:46 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:57:46 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-08-31 18:58:35 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:58:35 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:59:32 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-08-31 18:59:32 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-08-31 18:59:32 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-01 15:13:58 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-01 15:13:58 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-01 15:13:58 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-01 15:20:21 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 2000.0, "category_id": 8, "username": null}
+2025-09-01 15:20:21 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 22, "receipt_number": "ABEM-20250901152021-108575"}
+2025-09-01 15:21:29 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 2000.0, "category_id": 7, "username": null}
+2025-09-01 15:21:29 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 23, "receipt_number": "ABEM-20250901152129-283558"}
+2025-09-01 15:23:10 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 1500.0, "category_id": 4, "username": null}
+2025-09-01 15:23:10 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 24, "receipt_number": "ABEM-20250901152310-286723"}
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250903_130147
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250903_130147.zip
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 2, Max: 30
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-03 13:01:47 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 13:02:33 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 30000.0, "category_id": 1, "username": null}
+2025-09-03 13:02:34 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 25, "receipt_number": "ABEM-20250903130233-983453"}
+2025-09-03 13:03:30 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 25000.0, "category_id": 4, "username": null}
+2025-09-03 13:03:30 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 26, "receipt_number": "ABEM-20250903130330-334528"}
+2025-09-03 13:04:06 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 5000.0, "category_id": 7, "username": null}
+2025-09-03 13:04:06 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 27, "receipt_number": "ABEM-20250903130406-372190"}
+2025-09-03 14:11:59 | abemigishaz.app | INFO | log_app_event:115 | Created QR codes directory: qr_codes
+2025-09-03 14:11:59 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:11:59 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:13:47 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:13:47 | abemigishaz.app | INFO | log_app_event:115 | QR code verification successful | {"receipt_number": "ABEM-20241227-001"}
+2025-09-03 14:13:47 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:17:32 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:17:32 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:17:32 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 14:18:32 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 8888.0, "category_id": 1, "username": null}
+2025-09-03 14:18:32 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 28, "receipt_number": "ABEM-20250903141832-458698"}
+2025-09-03 14:20:00 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:20:00 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:20:00 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 14:20:41 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 5000.0, "category_id": 2, "username": null}
+2025-09-03 14:20:41 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 29, "receipt_number": "ABEM-20250903142041-196669"}
+2025-09-03 14:24:19 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:24:19 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:24:19 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 14:24:52 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 5500.0, "category_id": 2, "username": null}
+2025-09-03 14:24:52 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 30, "receipt_number": "ABEM-20250903142452-668067"}
+2025-09-03 14:25:20 | abemigishaz.app | INFO | log_app_event:115 | Deleting transaction | {"transaction_id": 28, "username": null}
+2025-09-03 14:25:20 | abemigishaz.app | INFO | log_app_event:115 | Transaction deleted successfully | {"transaction_id": 28}
+2025-09-03 14:25:28 | abemigishaz.app | INFO | log_app_event:115 | Deleting transaction | {"transaction_id": 29, "username": null}
+2025-09-03 14:25:28 | abemigishaz.app | INFO | log_app_event:115 | Transaction deleted successfully | {"transaction_id": 29}
+2025-09-03 14:25:35 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250903142452-668067", "file_path": "qr_ABEM-20250903142452-668067.png"}
+2025-09-03 14:25:48 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250903130406-372190", "file_path": "qr_ABEM-20250903130406-372190.png"}
+2025-09-03 14:25:57 | abemigishaz.app | INFO | log_app_event:115 | Deleting transaction | {"transaction_id": 30, "username": null}
+2025-09-03 14:25:57 | abemigishaz.app | INFO | log_app_event:115 | Transaction deleted successfully | {"transaction_id": 30}
+2025-09-03 14:27:22 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:27:22 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:27:22 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 14:29:15 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:29:15 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:29:15 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 14:32:36 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:32:36 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:32:36 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 14:42:37 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:42:37 | abemigishaz.app | INFO | log_app_event:115 | QR code verification successful | {"receipt_number": "ABEM-20241227-001"}
+2025-09-03 14:42:37 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:43:07 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:43:07 | abemigishaz.app | INFO | log_app_event:115 | QR code verification successful | {"receipt_number": "ABEM-20241227-001"}
+2025-09-03 14:43:07 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:43:16 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:43:16 | abemigishaz.app | INFO | log_app_event:115 | QR code verification successful | {"receipt_number": "ABEM-20241227-001"}
+2025-09-03 14:43:16 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 14:45:59 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 14:45:59 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 14:45:59 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 14:46:35 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250903130406-372190", "file_path": "qr_ABEM-20250903130406-372190.png"}
+2025-09-03 14:48:14 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250901152129-283558", "file_path": "qr_ABEM-20250901152129-283558.png"}
+2025-09-03 15:16:05 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:16:05 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:16:16 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:16:35 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:16:35 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:16:35 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 15:19:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:19:45 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:19:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 15:25:37 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:25:37 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:25:37 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 15:39:46 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:39:46 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:39:46 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 15:48:57 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:48:57 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:48:57 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 15:55:21 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:55:21 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:55:22 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 15:56:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 15:56:45 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 15:56:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 16:03:37 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 16:03:37 | abemigishaz.app | INFO | log_app_event:115 | QR code verification successful | {"receipt_number": "ABEM-20241227-001"}
+2025-09-03 16:03:37 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20241227-001", "file_path": "qr_ABEM-20241227-001.png"}
+2025-09-03 16:56:39 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 16:56:39 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 16:56:39 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:05:14 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:05:14 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:05:14 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:10:04 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:10:04 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:10:04 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:11:39 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:11:39 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:11:39 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:15:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:15:45 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:15:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:16:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:16:45 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:16:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:22:23 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:22:23 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:22:23 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:27:40 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:27:40 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:27:40 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:32:32 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:32:32 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:32:32 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:34:19 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:34:19 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:34:19 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:45:04 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:45:04 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:45:04 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:52:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:52:45 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:52:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:55:28 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:55:28 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:55:28 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 17:59:06 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 17:59:06 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 17:59:06 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:04:03 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:04:03 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 18:04:03 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:05:24 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:05:24 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 18:05:24 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:12:17 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:12:17 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 18:12:17 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:12:33 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:12:33 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 18:12:33 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:15:55 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:15:55 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 18:15:55 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:28:58 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:28:58 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 18:28:58 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:31:53 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:31:53 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-03 18:31:53 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 5000.0, "category_id": 2, "username": null}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 31, "receipt_number": "ABEM-20250903183433-392825"}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 150.75, "category_id": 8, "username": null}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 32, "receipt_number": "ABEM-20250903183433-405361"}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250903183433-392825", "file_path": "qr_ABEM-20250903183433-392825.png"}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250903183433-392825", "file_path": "qr_ABEM-20250903183433-392825.png"}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | QR code generated for receipt | {"receipt_number": "ABEM-20250903183433-392825", "qr_file": "qr_codes\\qr_ABEM-20250903183433-392825.png"}
+2025-09-03 18:34:33 | abemigishaz.app | INFO | log_app_event:115 | Receipt saved successfully | {"receipt_file": "receipt_ABEM-20250903183433-392825.txt", "transaction_id": 31}
+2025-09-04 22:10:57 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250904_221058
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250904_221058.zip
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 3, Max: 30
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-04 22:10:58 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-04 22:13:04 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 22:13:04 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 22:13:05 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 22:13:05 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:05:22 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:05:22 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:05:22 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:05:22 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:10:02 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:10:02 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:10:03 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:10:03 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:14:11 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:14:11 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:14:12 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:14:12 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:15:28 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:15:28 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:15:29 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:15:29 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:22:54 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:22:54 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:22:54 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-04 23:36:22 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-04 23:36:22 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-04 23:36:22 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250910_082259
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250910_082259.zip
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 4, Max: 30
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-10 08:22:59 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 08:24:44 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:24:44 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:24:44 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 08:28:02 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:28:02 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:28:02 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 08:28:53 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:28:53 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:28:53 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 08:37:05 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:37:05 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:37:05 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:37:05 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:41:23 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:41:24 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:41:24 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:41:24 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:42:35 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:42:35 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:42:36 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 08:49:00 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:49:00 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:49:01 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:49:01 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:51:16 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:51:16 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:51:16 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 08:52:41 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:52:41 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:52:42 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:52:42 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:54:52 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 08:54:52 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 08:54:52 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 19:47:37 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 19:47:37 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 19:47:38 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 20:11:01 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250903130406-372190", "file_path": "qr_ABEM-20250903130406-372190.png"}
+2025-09-10 20:11:02 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250903130406-372190", "file_path": "qr_ABEM-20250903130406-372190.png"}
+2025-09-10 20:12:54 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 20:12:54 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 20:12:55 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 20:20:44 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 20:23:14 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 20:37:21 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 20:39:31 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 20:49:46 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 20:52:54 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 20:52:54 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 21:01:02 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 50000.0, "category_id": 10, "username": null}
+2025-09-10 21:01:03 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 33, "receipt_number": "ABEM-20250910210102-993801"}
+2025-09-10 21:02:36 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 50000.0, "category_id": 4, "username": null}
+2025-09-10 21:02:36 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 34, "receipt_number": "ABEM-20250910210236-373462"}
+2025-09-10 21:03:28 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 30000.0, "category_id": 5, "username": null}
+2025-09-10 21:03:28 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 35, "receipt_number": "ABEM-20250910210328-530277"}
+2025-09-10 21:04:11 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 70000.0, "category_id": 5, "username": null}
+2025-09-10 21:04:11 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 36, "receipt_number": "ABEM-20250910210411-570501"}
+2025-09-10 21:54:05 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 21:54:05 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 100000, "category_id": 2, "username": null}
+2025-09-10 21:54:05 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 37, "receipt_number": "ABEM-20250910215405-607712"}
+2025-09-10 22:17:08 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 22:17:08 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 100000, "category_id": 2, "username": null}
+2025-09-10 22:17:08 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 38, "receipt_number": "ABEM-20250910221708-633923"}
+2025-09-10 22:17:16 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 22:17:16 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 100000, "category_id": 2, "username": null}
+2025-09-10 22:17:16 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 39, "receipt_number": "ABEM-20250910221716-238721"}
+2025-09-10 22:17:25 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 22:17:25 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 100000, "category_id": 2, "username": null}
+2025-09-10 22:17:25 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 40, "receipt_number": "ABEM-20250910221725-884594"}
+2025-09-10 22:17:44 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 22:17:44 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 22:17:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 22:20:47 | abemigishaz.app | INFO | log_app_event:115 | Deleting transaction | {"transaction_id": 40, "username": null}
+2025-09-10 22:20:47 | abemigishaz.app | INFO | log_app_event:115 | Transaction deleted successfully | {"transaction_id": 40}
+2025-09-10 22:20:53 | abemigishaz.app | INFO | log_app_event:115 | Deleting transaction | {"transaction_id": 39, "username": null}
+2025-09-10 22:20:53 | abemigishaz.app | INFO | log_app_event:115 | Transaction deleted successfully | {"transaction_id": 39}
+2025-09-10 22:21:05 | abemigishaz.app | INFO | log_app_event:115 | Deleting transaction | {"transaction_id": 38, "username": null}
+2025-09-10 22:21:05 | abemigishaz.app | INFO | log_app_event:115 | Transaction deleted successfully | {"transaction_id": 38}
+2025-09-10 22:21:13 | abemigishaz.app | INFO | log_app_event:115 | Deleting transaction | {"transaction_id": 37, "username": null}
+2025-09-10 22:21:13 | abemigishaz.app | INFO | log_app_event:115 | Transaction deleted successfully | {"transaction_id": 37}
+2025-09-10 22:22:18 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 100000.0, "category_id": 2, "username": null}
+2025-09-10 22:22:18 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 41, "receipt_number": "ABEM-20250910222218-529778"}
+2025-09-10 22:24:32 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 50000.0, "category_id": 10, "username": null}
+2025-09-10 22:24:32 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 42, "receipt_number": "ABEM-20250910222432-974146"}
+2025-09-10 22:25:07 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 20000.0, "category_id": 4, "username": null}
+2025-09-10 22:25:07 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 43, "receipt_number": "ABEM-20250910222507-830477"}
+2025-09-10 22:25:40 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 5000.0, "category_id": 10, "username": null}
+2025-09-10 22:25:40 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 44, "receipt_number": "ABEM-20250910222540-744496"}
+2025-09-10 22:27:06 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 9500.0, "category_id": 10, "username": null}
+2025-09-10 22:27:06 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 45, "receipt_number": "ABEM-20250910222706-535593"}
+2025-09-10 22:28:51 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 5000.0, "category_id": 6, "username": null}
+2025-09-10 22:28:51 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 46, "receipt_number": "ABEM-20250910222851-414832"}
+2025-09-10 22:36:09 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 22:36:09 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 22:50:12 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 22:50:12 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 22:50:12 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-10 22:55:21 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 22:55:21 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 23:26:41 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-10 23:26:41 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-10 23:26:42 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250911_134302
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250911_134302.zip
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 5, Max: 30
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-11 13:43:02 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250914_170045
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250914_170045.zip
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 6, Max: 30
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-14 17:00:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-14 17:02:30 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250910222540-744496", "file_path": "qr_ABEM-20250910222540-744496.png"}
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250916_191501
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250916_191501.zip
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 7, Max: 30
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-16 19:15:01 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-16 19:16:15 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 245000.0, "category_id": 1, "username": null}
+2025-09-16 19:16:15 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 47, "receipt_number": "ABEM-20250916191615-531696"}
+2025-09-16 19:17:56 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 220000.0, "category_id": 10, "username": null}
+2025-09-16 19:17:56 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 48, "receipt_number": "ABEM-20250916191756-354051"}
+2025-09-16 19:18:36 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 25000.0, "category_id": 10, "username": null}
+2025-09-16 19:18:36 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 49, "receipt_number": "ABEM-20250916191836-517136"}
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250920_112613
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-20 11:26:13 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-20 11:26:14 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250920_112613.zip
+2025-09-20 11:26:14 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 8, Max: 30
+2025-09-20 11:26:14 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-20 11:26:14 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-20 16:19:14 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-20 16:19:14 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-20 16:19:14 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-20 22:28:39 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-20 22:28:39 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-20 22:28:39 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-21 09:46:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-21 09:46:45 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-21 09:46:45 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-21 09:48:30 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 265000.0, "category_id": 1, "username": null}
+2025-09-21 09:48:30 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 50, "receipt_number": "ABEM-20250921094830-589799"}
+2025-09-21 09:49:18 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 240000.0, "category_id": 10, "username": null}
+2025-09-21 09:49:18 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 51, "receipt_number": "ABEM-20250921094918-278460"}
+2025-09-21 09:49:57 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 25000.0, "category_id": 7, "username": null}
+2025-09-21 09:49:57 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 52, "receipt_number": "ABEM-20250921094957-323164"}
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20250923_154007
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20250923_154007.zip
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 9, Max: 30
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-09-23 15:40:07 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-09-23 16:06:30 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-23 16:06:30 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-09-23 16:06:30 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251009_193425
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251009_193425.zip
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 10, Max: 30
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-10-09 19:34:25 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-10-09 19:49:53 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-10-09 19:49:53 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-10-09 19:57:58 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-10-09 19:57:58 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-10-09 19:57:58 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251014_163330
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251014_163330.zip
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 11, Max: 30
+2025-10-14 16:33:30 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-10-14 16:33:31 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-11-06 08:38:31 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-11-06 08:38:31 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-11-06 08:38:31 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251106_083832
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251106_083832.zip
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 12, Max: 30
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-11-06 08:38:32 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251207_155051
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251207_155051.zip
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 13, Max: 30
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-12-07 15:50:51 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251213_010513
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251213_010513.zip
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 14, Max: 30
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-12-13 01:05:13 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-13 01:06:40 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-13 01:06:40 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-13 01:06:40 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-13 01:06:41 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-13 01:08:07 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-13 01:08:07 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-13 01:08:07 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-13 01:08:07 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251214_104154
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251214_104154.zip
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 15, Max: 30
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-12-14 10:41:54 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-14 10:43:00 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-14 10:43:00 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-14 10:43:00 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-14 10:43:00 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-22 14:20:02 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:20:06 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:20:06 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 14:20:06 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-22 14:21:24 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:21:30 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:21:30 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 14:21:30 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-22 14:21:41 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:21:45 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 5000.0, "category_id": 2, "username": null}
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 53, "receipt_number": "ABEM-20251222142158-069645"}
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | Adding expense transaction | {"amount": 150.75, "category_id": 8, "username": null}
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | Expense transaction added successfully | {"transaction_id": 54, "receipt_number": "ABEM-20251222142158-088313"}
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20251222142158-069645", "file_path": "qr_ABEM-20251222142158-069645.png"}
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20251222142158-069645", "file_path": "qr_ABEM-20251222142158-069645.png"}
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | QR code generated for receipt | {"receipt_number": "ABEM-20251222142158-069645", "qr_file": "qr_codes\\qr_ABEM-20251222142158-069645.png"}
+2025-12-22 14:21:58 | abemigishaz.app | INFO | log_app_event:115 | Receipt saved successfully | {"receipt_file": "receipt_ABEM-20251222142158-069645.txt", "transaction_id": 53}
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251222_142237
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251222_142237.zip
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 16, Max: 30
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-12-22 14:22:37 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-22 14:23:51 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:23:51 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 14:23:51 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-22 14:23:51 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-22 14:24:46 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:24:46 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 14:24:46 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-22 22:29:38 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 22:29:38 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 22:29:38 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-22 22:29:38 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-22 22:59:23 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 22:59:23 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 22:59:23 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-22 22:59:24 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-22 23:01:06 | abemigishaz.app | INFO | log_app_event:115 | QR code generated successfully | {"receipt_number": "ABEM-20250921094957-323164", "file_path": "qr_ABEM-20250921094957-323164.png"}
+2025-12-26 15:51:28 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-26 15:51:28 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-26 15:51:28 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251226_155129
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251226_155129.zip
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 17, Max: 30
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-12-26 15:51:29 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-26 18:35:01 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-26 18:35:01 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-26 18:35:01 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-26 18:35:02 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20251227_180620
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Added logs to backup
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | ✅ Full backup completed successfully: backups\abemigishaz_full_backup_20251227_180620.zip
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | No cleanup needed. Current backups: 18, Max: 30
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | ✅ Automatic backup completed successfully
+2025-12-27 18:06:20 | abemigishaz.app | INFO | log_app_event:115 | Web server starting | {"host": "0.0.0.0", "port": 5000, "debug": false}
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | ABEMIGISHAZ web interface starting | {"version": "1.0"}
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Starting full backup: abemigishaz_full_backup_20260421_214628
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added database to backup: data/abemigishaz.db
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added configuration files to backup
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added receipts to backup
+2026-04-21 21:46:28 | abemigishaz.app | INFO | log_app_event:115 | Added reports to backup

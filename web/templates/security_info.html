@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Security Information - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-shield-alt me-2"></i>Security Information</h2>
+            <a href="{{ url_for('manage_users') }}" class="btn btn-outline-primary">
+                <i class="fas fa-users me-2"></i>Back to User Management
+            </a>
+        </div>
+
+        <!-- Security Overview Cards -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4>{{ security.strength }}</h4>
+                                <p class="mb-0">Security Level</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-shield-alt fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4>{{ security.cost_factor }}</h4>
+                                <p class="mb-0">bcrypt Cost Factor</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-cog fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Details -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Password Security Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-primary">Hash Algorithm</h6>
+                                <p class="mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>bcrypt</strong> - Industry standard for password hashing
+                                </p>
+
+                                <h6 class="text-primary">Cost Factor</h6>
+                                <p class="mb-3">
+                                    <i class="fas fa-calculator text-info me-2"></i>
+                                    <strong>{{ security.cost_factor }}</strong> ({{ "{:,}".format(security.iterations) }} rounds)
+                                </p>
+
+                                <h6 class="text-primary">Security Level</h6>
+                                <p class="mb-3">
+                                    {% if security.strength == 'Very High' %}
+                                    <i class="fas fa-star text-warning me-2"></i>
+                                    {% elif security.strength == 'High' %}
+                                    <i class="fas fa-thumbs-up text-success me-2"></i>
+                                    {% elif security.strength == 'Medium' %}
+                                    <i class="fas fa-check text-primary me-2"></i>
+                                    {% else %}
+                                    <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                                    {% endif %}
+                                    <strong>{{ security.strength }}</strong>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-primary">Description</h6>
+                                <p class="mb-3 text-muted">{{ security.description }}</p>
+
+                                <h6 class="text-primary">Protection Features</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success me-2"></i>Salt-based protection</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Adaptive cost function</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Rainbow table resistance</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Brute force protection</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <!-- Security Recommendations -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Security Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="text-warning">Password Best Practices</h6>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-key text-primary me-2"></i>Use minimum 6 characters</li>
+                            <li><i class="fas fa-mix text-primary me-2"></i>Mix letters, numbers, symbols</li>
+                            <li><i class="fas fa-ban text-danger me-2"></i>Avoid dictionary words</li>
+                            <li><i class="fas fa-user-secret text-primary me-2"></i>Keep passwords private</li>
+                        </ul>
+
+                        <h6 class="text-warning mt-3">Account Security</h6>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-sign-out-alt text-primary me-2"></i>Log out when finished</li>
+                            <li><i class="fas fa-clock text-primary me-2"></i>Sessions auto-expire</li>
+                            <li><i class="fas fa-eye text-primary me-2"></i>Monitor user activity</li>
+                            <li><i class="fas fa-refresh text-primary me-2"></i>Change passwords regularly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- System Security Status -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-heartbeat me-2"></i>System Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Password Hashing</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Session Management</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>Role-Based Access</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>Auto-Logout</span>
+                            <span class="badge bg-success">30 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-code me-2"></i>Technical Specifications</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6>Encryption Details</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Algorithm:</strong></td>
+                                        <td>bcrypt (Blowfish-based)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Salt:</strong></td>
+                                        <td>Random per password</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rounds:</strong></td>
+                                        <td>{{ "{:,}".format(security.iterations) }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Session Management</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Timeout:</strong></td>
+                                        <td>30 minutes</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Remember Me:</strong></td>
+                                        <td>7 days (optional)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Auto-Clear:</strong></td>
+                                        <td>On logout/timeout</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Access Control</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Roles:</strong></td>
+                                        <td>4 levels (Admin to Viewer)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Permissions:</strong></td>
+                                        <td>Granular feature access</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Protection:</strong></td>
+                                        <td>Route-level enforcement</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cost Factor Information -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>bcrypt Cost Factor Guide</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">
+                            The cost factor determines how many rounds of hashing are performed. Higher values are more secure but slower.
+                        </p>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card border-danger">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-danger">Cost Factor 10</h6>
+                                        <small class="text-muted">1,024 rounds<br>Minimum recommended</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-warning">Cost Factor 12</h6>
+                                        <small class="text-muted">4,096 rounds<br>Current setting</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-success">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-success">Cost Factor 14</h6>
+                                        <small class="text-muted">16,384 rounds<br>High security</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-info">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-info">Cost Factor 15</h6>
+                                        <small class="text-muted">32,768 rounds<br>Maximum setting</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Each increment doubles the computation time and security strength.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

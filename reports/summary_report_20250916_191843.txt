@@ -1,0 +1,25 @@
+ABEMIGISHAZ FINANCIAL SYSTEM - SUMMARY REPORT
+============================================================
+Generated on: 2025-09-16 19:18:43
+Period: 2025-09-16 to 2025-09-16
+============================================================
+
+FINANCIAL SUMMARY
+------------------------------
+Total Income:    $  245,000.00
+Total Expenses:  $  245,000.00
+------------------------------
+Net Balance:     $        0.00
+
+TRANSACTION SUMMARY
+------------------------------
+Income Transactions:         1
+Expense Transactions:        2
+Total Transactions:          3
+
+CATEGORY BREAKDOWN
+--------------------------------------------------
+Category             Type     Amount       Count
+--------------------------------------------------
+Miscellaneous        Expense  $245,000.00  2
+Salary               Income   $245,000.00  1

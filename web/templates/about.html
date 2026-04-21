@@ -1,0 +1,766 @@
+{% extends "base.html" %}
+
+{% block title %}About ABEMIGISHAZ - Financial Management System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row justify-content-center">
+    <div class="col-md-12">
+        <div class="hero-section text-center mb-5">
+            <div class="hero-content">
+                <h1 class="display-3 text-primary mb-3">
+                    <i class="fas fa-coins me-3"></i>
+                    ABEMIGISHAZ
+                </h1>
+                <p class="lead mb-4">Complete Financial Management & Analytics Platform</p>
+                <p class="hero-subtitle">Streamline your finances with professional-grade tools, real-time analytics, and secure data management</p>
+                <div class="hero-badges">
+                    <span class="badge bg-primary me-2"><i class="fas fa-shield-alt me-1"></i>Secure</span>
+                    <span class="badge bg-success me-2"><i class="fas fa-mobile-alt me-1"></i>Mobile Ready</span>
+                    <span class="badge bg-info me-2"><i class="fas fa-chart-line me-1"></i>Real-time Analytics</span>
+                    <span class="badge bg-warning"><i class="fas fa-qrcode me-1"></i>QR Integration</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feature Showcase -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">
+            <i class="fas fa-star text-warning me-2"></i>
+            Why Choose ABEMIGISHAZ?
+        </h2>
+        <p class="text-center text-muted mb-5">A comprehensive financial management solution designed for individuals and businesses who need professional-grade tools</p>
+    </div>
+</div>
+
+<!-- Core Features Grid -->
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="feature-highlight text-center">
+            <div class="feature-icon mb-3">
+                <i class="fas fa-chart-line fa-3x text-primary"></i>
+            </div>
+            <h4>Real-Time Analytics</h4>
+            <p class="text-muted">Track your financial progress with live dashboards, interactive charts, and detailed trend analysis. Get instant insights into spending patterns and income growth.</p>
+            <div class="feature-badge">
+                <span class="badge bg-primary">Live Data</span>
+                <span class="badge bg-info">Charts & Graphs</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="feature-highlight text-center">
+            <div class="feature-icon mb-3">
+                <i class="fas fa-qrcode fa-3x text-success"></i>
+            </div>
+            <h4>QR Code Integration</h4>
+            <p class="text-muted">Every transaction generates a unique QR code for instant verification, mobile access, and receipt authenticity. Scan with any smartphone camera.</p>
+            <div class="feature-badge">
+                <span class="badge bg-success">Mobile Ready</span>
+                <span class="badge bg-warning">Verification</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="feature-highlight text-center">
+            <div class="feature-icon mb-3">
+                <i class="fas fa-shield-alt fa-3x text-danger"></i>
+            </div>
+            <h4>Enterprise Security</h4>
+            <p class="text-muted">Bank-grade security with encrypted data storage, secure sessions, role-based access control, and comprehensive audit trails for complete peace of mind.</p>
+            <div class="feature-badge">
+                <span class="badge bg-danger">Encrypted</span>
+                <span class="badge bg-secondary">Audit Logs</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- System Capabilities -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="text-center mb-4">
+            <i class="fas fa-cogs text-info me-2"></i>
+            Complete System Capabilities
+        </h3>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="capability-card">
+            <h5><i class="fas fa-receipt text-primary me-2"></i>Transaction Management</h5>
+            <ul class="capability-list">
+                <li>✓ Add income and expense transactions</li>
+                <li>✓ Categorize transactions automatically</li>
+                <li>✓ Attach notes and descriptions</li>
+                <li>✓ Bulk import/export capabilities</li>
+                <li>✓ Transaction search and filtering</li>
+                <li>✓ Duplicate transaction detection</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="capability-card">
+            <h5><i class="fas fa-chart-pie text-success me-2"></i>Analytics & Reports</h5>
+            <ul class="capability-list">
+                <li>✓ Real-time financial dashboard</li>
+                <li>✓ Monthly and yearly summaries</li>
+                <li>✓ Category-wise spending analysis</li>
+                <li>✓ Income vs expense comparisons</li>
+                <li>✓ Export reports as PDF, CSV, JSON</li>
+                <li>✓ Custom date range reporting</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="capability-card">
+            <h5><i class="fas fa-users text-warning me-2"></i>User & Access Management</h5>
+            <ul class="capability-list">
+                <li>✓ Multi-user support with roles</li>
+                <li>✓ Admin, Manager, User privileges</li>
+                <li>✓ Secure password policies</li>
+                <li>✓ Session management</li>
+                <li>✓ User activity logging</li>
+                <li>✓ Password change functionality</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="capability-card">
+            <h5><i class="fas fa-database text-info me-2"></i>Data Management</h5>
+            <ul class="capability-list">
+                <li>✓ Automated backup system</li>
+                <li>✓ SQLite database with WAL mode</li>
+                <li>✓ Data integrity verification</li>
+                <li>✓ Transaction history preservation</li>
+                <li>✓ Backup scheduling and rotation</li>
+                <li>✓ Data export in multiple formats</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Technology Stack -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card tech-stack-card">
+            <div class="card-header bg-gradient-primary text-white text-center">
+                <h4 class="mb-0">
+                    <i class="fas fa-code me-2"></i>
+                    Built with Modern Technology
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="tech-item">
+                            <i class="fab fa-python fa-3x text-primary mb-2"></i>
+                            <h6>Python 3.13.5</h6>
+                            <small class="text-muted">Backend Logic</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="tech-item">
+                            <i class="fas fa-flask fa-3x text-success mb-2"></i>
+                            <h6>Flask 2.3.3</h6>
+                            <small class="text-muted">Web Framework</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="tech-item">
+                            <i class="fab fa-bootstrap fa-3x text-info mb-2"></i>
+                            <h6>Bootstrap 5</h6>
+                            <small class="text-muted">UI Framework</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="tech-item">
+                            <i class="fas fa-database fa-3x text-warning mb-2"></i>
+                            <h6>SQLite 3</h6>
+                            <small class="text-muted">Database</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    System Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="system-info">
+                    <div class="info-item">
+                        <strong>System Name:</strong>
+                        <span>ABEMIGISHAZ Financial Management System</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Version:</strong>
+                        <span>1.0.0</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Platform:</strong>
+                        <span>Web-based Application</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Technology:</strong>
+                        <span>Python Flask, SQLite, Bootstrap</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Release Date:</strong>
+                        <span>{{ datetime.now().strftime('%B %Y') }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-star me-2"></i>
+                    Key Features
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="feature-list">
+                    <li><i class="fas fa-chart-line text-success me-2"></i>Income & Expense Tracking</li>
+                    <li><i class="fas fa-receipt text-primary me-2"></i>Digital Receipt Generation</li>
+                    <li><i class="fas fa-qrcode text-info me-2"></i>QR Code Integration</li>
+                    <li><i class="fas fa-chart-pie text-warning me-2"></i>Financial Reports & Analytics</li>
+                    <li><i class="fas fa-tags text-secondary me-2"></i>Category Management</li>
+                    <li><i class="fas fa-search text-dark me-2"></i>Advanced Search & Filtering</li>
+                    <li><i class="fas fa-shield-alt text-danger me-2"></i>Secure User Management</li>
+                    <li><i class="fas fa-backup text-purple me-2"></i>Data Backup & Restore</li>
+                    <li><i class="fas fa-mobile-alt text-primary me-2"></i>Mobile-Responsive Design</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-qrcode me-2"></i>
+                    QR Code Technology
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>Each receipt generated by ABEMIGISHAZ includes a unique QR code containing:</p>
+                <ul class="small">
+                    <li>Transaction verification data</li>
+                    <li>Receipt authenticity checksum</li>
+                    <li>Direct links to online verification</li>
+                    <li>System metadata and timestamps</li>
+                </ul>
+                <div class="alert alert-info mt-3">
+                    <small>
+                        <i class="fas fa-mobile-alt me-2"></i>
+                        Scan QR codes with any smartphone to verify receipt authenticity
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Security Features
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="small">
+                    <li><i class="fas fa-lock me-2 text-success"></i>Bcrypt password hashing</li>
+                    <li><i class="fas fa-key me-2 text-primary"></i>Secure session management</li>
+                    <li><i class="fas fa-user-shield me-2 text-info"></i>Role-based access control</li>
+                    <li><i class="fas fa-audit me-2 text-warning"></i>Comprehensive audit logging</li>
+                    <li><i class="fas fa-database me-2 text-danger"></i>Automated data backups</li>
+                    <li><i class="fas fa-check-double me-2 text-success"></i>Transaction integrity verification</li>
+                </ul>
+                <div class="alert alert-warning mt-3">
+                    <small>
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        All sensitive data is encrypted and secured
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-cogs me-2"></i>
+                    Technical Specifications
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="tech-specs">
+                    <div class="spec-item">
+                        <strong>Backend:</strong> Python 3.13.5, Flask 2.3.3
+                    </div>
+                    <div class="spec-item">
+                        <strong>Database:</strong> SQLite 3 with WAL mode
+                    </div>
+                    <div class="spec-item">
+                        <strong>Frontend:</strong> Bootstrap 5, JavaScript ES6
+                    </div>
+                    <div class="spec-item">
+                        <strong>QR Codes:</strong> Python qrcode 8.2, PIL imaging
+                    </div>
+                    <div class="spec-item">
+                        <strong>Security:</strong> bcrypt, PBKDF2, secure sessions
+                    </div>
+                    <div class="spec-item">
+                        <strong>Logging:</strong> Python logging with rotation
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-question-circle me-2"></i>
+                    Frequently Asked Questions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                <i class="fas fa-qrcode me-2"></i>
+                                How do QR codes work in this system?
+                            </button>
+                        </h2>
+                        <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Each transaction receipt includes a unique QR code containing encrypted transaction data, 
+                                verification checksums, and direct links to online verification. You can scan the QR code 
+                                with any smartphone camera or QR scanner app to verify receipt authenticity and access 
+                                transaction details.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                <i class="fas fa-mobile-alt me-2"></i>
+                                Can I access this system on my smartphone?
+                            </button>
+                        </h2>
+                        <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes! ABEMIGISHAZ is fully responsive and optimized for mobile devices. You can access 
+                                the web interface through your smartphone browser on the same network. The interface 
+                                automatically adapts to smaller screens for optimal usability.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                <i class="fas fa-shield-alt me-2"></i>
+                                Is my financial data secure?
+                            </button>
+                        </h2>
+                        <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Absolutely. ABEMIGISHAZ implements enterprise-grade security including bcrypt password 
+                                hashing, secure session management, role-based access control, comprehensive audit logging, 
+                                and automated encrypted backups. All data transmission uses secure protocols.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faq4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                <i class="fas fa-chart-line me-2"></i>
+                                What types of reports can I generate?
+                            </button>
+                        </h2>
+                        <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                The system provides comprehensive financial reporting including summary reports, monthly 
+                                and yearly analyses, category breakdowns, income vs. expense comparisons, trend analysis, 
+                                and custom date range reports. All reports can be viewed online or exported for external use.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if current_user %}
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-user me-2"></i>
+                    Welcome, {{ current_user.full_name or current_user.username }}!
+                </h5>
+                <p class="card-text">
+                    You are currently logged in with <strong>{{ user_role.upper() }}</strong> privileges.
+                </p>
+                <div class="btn-group" role="group">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a href="{{ url_for('qr_scanner') }}" class="btn btn-info">
+                        <i class="fas fa-qrcode me-2"></i>QR Scanner
+                    </a>
+                    <a href="{{ url_for('add_transaction') }}" class="btn btn-success">
+                        <i class="fas fa-plus me-2"></i>Add Transaction
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    Ready to Get Started?
+                </h5>
+                <p class="card-text">
+                    Access ABEMIGISHAZ to manage your finances with professional-grade tools.
+                </p>
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login to System
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="text-center text-muted">
+            <hr>
+            <p class="small">
+                © {{ datetime.now().strftime('%Y') }} ABEMIGISHAZ Financial Management System v1.0 | 
+                Powered by Python Flask | 
+                <i class="fas fa-shield-alt me-1"></i>Secure & Reliable
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.1), rgba(25, 135, 84, 0.1));
+    border-radius: 1rem;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.hero-content .display-3 {
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #6c757d;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+.hero-badges .badge {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    margin: 0.25rem;
+}
+
+/* Feature Highlights */
+.feature-highlight {
+    padding: 2rem 1rem;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    height: 100%;
+}
+
+.feature-highlight:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-color: #dee2e6;
+}
+
+.feature-icon {
+    background: rgba(248, 249, 250, 0.8);
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.feature-badge {
+    margin-top: 1rem;
+}
+
+.feature-badge .badge {
+    margin: 0.25rem;
+    font-size: 0.8rem;
+}
+
+/* Capability Cards */
+.capability-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    height: 100%;
+    transition: all 0.2s ease;
+}
+
+.capability-card:hover {
+    border-color: #0d6efd;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15);
+}
+
+.capability-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.capability-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f8f9fa;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.capability-list li:last-child {
+    border-bottom: none;
+}
+
+/* Technology Stack */
+.tech-stack-card {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    border: none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0d6efd, #6f42c1) !important;
+}
+
+.tech-item {
+    padding: 1.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.tech-item:hover {
+    background: rgba(248, 249, 250, 0.8);
+    transform: translateY(-2px);
+}
+
+.tech-item h6 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Enhanced existing styles */
+.info-item, .spec-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.info-item:last-child, .spec-item:last-child {
+    border-bottom: none;
+}
+
+.feature-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.feature-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.feature-list li:last-child {
+    border-bottom: none;
+}
+
+.system-info, .tech-specs {
+    font-size: 0.95rem;
+}
+
+.accordion-button {
+    font-weight: 500;
+    padding: 1rem 1.25rem;
+}
+
+.accordion-body {
+    padding: 1.5rem 1.25rem;
+    background: rgba(248, 249, 250, 0.5);
+}
+
+.card {
+    border: 1px solid #dee2e6;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: all 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    font-weight: 600;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.display-3 {
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Alert enhancements */
+.alert {
+    border-radius: 0.5rem;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Button enhancements */
+.btn {
+    font-weight: 500;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section {
+        padding: 2rem 1rem;
+    }
+    
+    .feature-highlight {
+        margin-bottom: 2rem;
+    }
+    
+    .capability-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn-group .btn {
+        margin: 0.25rem;
+        display: block;
+        width: 100%;
+    }
+    
+    .tech-item {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-badges .badge {
+        display: block;
+        margin: 0.5rem auto;
+        width: fit-content;
+    }
+}
+
+/* Animation effects */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feature-highlight, .capability-card, .tech-stack-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+</style>
+{% endblock %}

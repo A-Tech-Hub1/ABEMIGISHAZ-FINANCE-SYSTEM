@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-chart-bar me-2"></i>
+            Financial Reports
+        </h1>
+    </div>
+</div>
+
+<!-- Report Generation Cards -->
+<div class="row">
+    <!-- Summary Report -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Summary Report
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Generate a comprehensive financial overview with income, expenses, and balance analysis.</p>
+                
+                <form method="POST" action="{{ url_for('generate_report') }}">
+                    <input type="hidden" name="report_type" value="summary">
+                    
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="summary_start" class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="summary_start" name="start_date">
+                        </div>
+                        <div class="col-6">
+                            <label for="summary_end" class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="summary_end" name="end_date">
+                        </div>
+                    </div>
+                    
+                    <div class="form-text mb-3">Leave dates empty for all-time summary</div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-file-alt me-2"></i>Generate Summary Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Monthly Report -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    Monthly Report
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Get detailed monthly breakdown with daily transactions and category analysis.</p>
+                
+                <form method="POST" action="{{ url_for('generate_report') }}">
+                    <input type="hidden" name="report_type" value="monthly">
+                    
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="monthly_year" class="form-label">Year</label>
+                            <input type="number" class="form-control" id="monthly_year" name="year" 
+                                   min="2020" max="2030" required>
+                        </div>
+                        <div class="col-6">
+                            <label for="monthly_month" class="form-label">Month</label>
+                            <select class="form-select" id="monthly_month" name="month" required>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-calendar-check me-2"></i>Generate Monthly Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Yearly Report -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>
+                    Yearly Report
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Generate annual financial summary with month-by-month breakdown and trends.</p>
+                
+                <form method="POST" action="{{ url_for('generate_report') }}">
+                    <input type="hidden" name="report_type" value="yearly">
+                    
+                    <div class="mb-3">
+                        <label for="yearly_year" class="form-label">Year</label>
+                        <input type="number" class="form-control" id="yearly_year" name="year" 
+                               min="2020" max="2030" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-info w-100">
+                        <i class="fas fa-chart-pie me-2"></i>Generate Yearly Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Category Report -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="fas fa-tags me-2"></i>
+                    Category Analysis
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Analyze spending patterns by category with detailed breakdowns and insights.</p>
+                
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-control" id="category_start">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label">End Date</label>
+                        <input type="date" class="form-control" id="category_end">
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-warning w-100" onclick="generateCategoryReport()">
+                    <i class="fas fa-chart-bar me-2"></i>Generate Category Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Report Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>
+                    Quick Reports
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-2">
+                        <form method="POST" action="{{ url_for('generate_report') }}" style="display: inline;">
+                            <input type="hidden" name="report_type" value="monthly">
+                            <input type="hidden" name="year" value="{{ current_year }}">
+                            <input type="hidden" name="month" value="{{ current_month }}">
+                            <button type="submit" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-calendar-day d-block mb-1"></i>
+                                This Month
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="col-md-3 mb-2">
+                        <form method="POST" action="{{ url_for('generate_report') }}" style="display: inline;">
+                            <input type="hidden" name="report_type" value="monthly">
+                            <input type="hidden" name="year" value="{{ last_month_year }}">
+                            <input type="hidden" name="month" value="{{ last_month_month }}">
+                            <button type="submit" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-calendar-minus d-block mb-1"></i>
+                                Last Month
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="col-md-3 mb-2">
+                        <form method="POST" action="{{ url_for('generate_report') }}" style="display: inline;">
+                            <input type="hidden" name="report_type" value="yearly">
+                            <input type="hidden" name="year" value="{{ current_year }}">
+                            <button type="submit" class="btn btn-outline-info w-100">
+                                <i class="fas fa-calendar-alt d-block mb-1"></i>
+                                This Year
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="col-md-3 mb-2">
+                        <form method="POST" action="{{ url_for('generate_report') }}" style="display: inline;">
+                            <input type="hidden" name="report_type" value="summary">
+                            <button type="submit" class="btn btn-outline-success w-100">
+                                <i class="fas fa-chart-line d-block mb-1"></i>
+                                All Time Summary
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set current date defaults
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const currentMonth = today.getMonth() + 1;
+    
+    // Set default year values
+    document.getElementById('monthly_year').value = currentYear;
+    document.getElementById('yearly_year').value = currentYear;
+    
+    // Set default month
+    document.getElementById('monthly_month').value = currentMonth;
+});
+
+function generateCategoryReport() {
+    const startDate = document.getElementById('category_start').value;
+    const endDate = document.getElementById('category_end').value;
+    
+    // Build URL with parameters
+    let url = '/api/category_breakdown';
+    const params = new URLSearchParams();
+    
+    if (startDate) params.append('start_date', startDate);
+    if (endDate) params.append('end_date', endDate);
+    
+    if (params.toString()) {
+        url += '?' + params.toString();
+    }
+    
+    // Fetch category data and display
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            displayCategoryReport(data, startDate, endDate);
+        })
+        .catch(error => {
+            console.error('Error generating category report:', error);
+            alert('Error generating category report. Please try again.');
+        });
+}
+
+function displayCategoryReport(categories, startDate, endDate) {
+    if (categories.length === 0) {
+        alert('No transactions found for the selected date range.');
+        return;
+    }
+    
+    // Create modal to display category report
+    const modalHtml = `
+        <div class="modal fade" id="categoryReportModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="fas fa-tags me-2"></i>Category Analysis Report
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <strong>Period:</strong> ${startDate || 'Beginning'} to ${endDate || 'Present'}
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Type</th>
+                                        <th class="text-end">Amount</th>
+                                        <th class="text-center">Transactions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${categories.map(cat => `
+                                        <tr>
+                                            <td>${cat.category}</td>
+                                            <td>
+                                                <span class="badge bg-${cat.type === 'income' ? 'success' : 'danger'}">
+                                                    ${cat.type.charAt(0).toUpperCase() + cat.type.slice(1)}
+                                                </span>
+                                            </td>
+                                            <td class="text-end text-${cat.type === 'income' ? 'success' : 'danger'} fw-bold">
+                                                UGX ${cat.total_amount.toLocaleString('en-US', {minimumFractionDigits: 0})}
+                                            </td>
+                                            <td class="text-center">${cat.transaction_count}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing modal if any
+    const existingModal = document.getElementById('categoryReportModal');
+    if (existingModal) {
+        existingModal.remove();
+    }
+    
+    // Add new modal
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('categoryReportModal'));
+    modal.show();
+}
+</script>
+{% endblock %}

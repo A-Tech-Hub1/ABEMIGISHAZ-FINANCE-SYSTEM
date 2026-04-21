@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}User Management - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-users me-2"></i>User Management</h2>
+            {% if can_manage_users %}
+            <a href="{{ url_for('create_user') }}" class="btn btn-success">
+                <i class="fas fa-user-plus me-2"></i>Add New User
+            </a>
+            {% endif %}
+        </div>
+        
+        <!-- User Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4>{{ users|length }}</h4>
+                                <p class="mb-0">Total Users</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-users fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4>{{ users|selectattr('is_active')|list|length }}</h4>
+                                <p class="mb-0">Active Users</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-user-check fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4>{{ users|rejectattr('is_active')|list|length }}</h4>
+                                <p class="mb-0">Inactive Users</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-user-times fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4>{{ users|selectattr('role', 'equalto', 'admin')|list|length }}</h4>
+                                <p class="mb-0">Administrators</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-user-shield fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>All Users</h5>
+            </div>
+            <div class="card-body">
+                {% if users %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th><i class="fas fa-user me-1"></i>Username</th>
+                                <th><i class="fas fa-id-card me-1"></i>Full Name</th>
+                                <th><i class="fas fa-user-tag me-1"></i>Role</th>
+                                <th><i class="fas fa-toggle-on me-1"></i>Status</th>
+                                <th><i class="fas fa-clock me-1"></i>Last Login</th>
+                                <th><i class="fas fa-calendar me-1"></i>Created</th>
+                                {% if can_manage_users %}
+                                <th><i class="fas fa-cogs me-1"></i>Actions</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr class="{{ 'table-secondary' if not user.is_active else '' }}">
+                                <td>
+                                    <strong>{{ user.username }}</strong>
+                                    {% if user.username == current_user.username %}
+                                    <span class="badge bg-primary ms-1">You</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ user.full_name or '-' }}</td>
+                                <td>
+                                    {% set role_colors = {
+                                        'admin': 'danger',
+                                        'manager': 'warning',
+                                        'user': 'success',
+                                        'viewer': 'info'
+                                    } %}
+                                    <span class="badge bg-{{ role_colors.get(user.role, 'secondary') }}">
+                                        {{ user.role.upper() }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if user.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if user.last_login %}
+                                    {{ user.last_login[:16] | replace('T', ' ') }}
+                                    {% else %}
+                                    <span class="text-muted">Never</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ user.created_at[:10] if user.created_at else '-' }}</td>
+                                {% if can_manage_users %}
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <!-- Edit User Role -->
+                                        <a href="{{ url_for('edit_user', username=user.username) }}" 
+                                           class="btn btn-outline-primary" title="Edit Role">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        
+                                        <!-- Reset Password -->
+                                        {% if can_reset_user_password %}
+                                        <a href="{{ url_for('reset_user_password', username=user.username) }}" 
+                                           class="btn btn-outline-warning" title="Reset Password">
+                                            <i class="fas fa-key"></i>
+                                        </a>
+                                        {% endif %}
+                                        
+                                        <!-- Toggle Status -->
+                                        {% if user.username != 'admin' %}
+                                        <form method="POST" action="{{ url_for('toggle_user_status', username=user.username) }}" 
+                                              style="display: inline;" 
+                                              onsubmit="return confirm('{{ 'Deactivate' if user.is_active else 'Activate' }} user {{ user.username }}?')">
+                                            <button type="submit" 
+                                                    class="btn btn-outline-{{ 'danger' if user.is_active else 'success' }}" 
+                                                    title="{{ 'Deactivate' if user.is_active else 'Activate' }} User">
+                                                <i class="fas fa-{{ 'user-times' if user.is_active else 'user-check' }}"></i>
+                                            </button>
+                                        </form>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No users found</h5>
+                    <p class="text-muted">Create your first user to get started.</p>
+                    {% if can_manage_users %}
+                    <a href="{{ url_for('create_user') }}" class="btn btn-success">
+                        <i class="fas fa-user-plus me-2"></i>Add First User
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Role Permissions Info -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Role Permissions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for role in roles %}
+                            <div class="col-md-6 col-lg-3 mb-3">
+                                <h6 class="text-{{ {'admin': 'danger', 'manager': 'warning', 'user': 'success', 'viewer': 'info'}.get(role.value, 'secondary') }}">
+                                    {{ role.value.upper() }}
+                                </h6>
+                                <small class="text-muted">
+                                    {% if role.value == 'admin' %}
+                                    Full system access including user management and all features
+                                    {% elif role.value == 'manager' %}
+                                    Access to all financial features except user management
+                                    {% elif role.value == 'user' %}
+                                    Can add and view transactions, generate basic reports
+                                    {% elif role.value == 'viewer' %}
+                                    Read-only access to view transactions and reports
+                                    {% endif %}
+                                </small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Auto-refresh user list every 30 seconds if no modal is open
+    setInterval(function() {
+        if (!document.querySelector('.modal.show')) {
+            // Only refresh if no modals are open
+            console.log('Auto-refreshing user list...');
+            // Uncomment the next line if you want auto-refresh
+            // window.location.reload();
+        }
+    }, 30000);
+</script>
+{% endblock %}

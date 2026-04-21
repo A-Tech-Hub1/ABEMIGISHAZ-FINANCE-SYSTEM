@@ -1,0 +1,41 @@
+2025-09-03 14:46:42 | abemigishaz.error | ERROR | log_error:174 | ERROR | {"error_type": "NameError", "error_message": "name 'sqlite3' is not defined", "context": "Receipt verification failed: ABEM-20250903130406-372190", "timestamp": "2025-09-03T14:46:42.871072"}
+Traceback (most recent call last):
+  File "C:\Users\HomePC\ABEMIGISHAZ\web\app.py", line 851, in verify_receipt_public
+    conn.row_factory = sqlite3.Row
+                       ^^^^^^^
+NameError: name 'sqlite3' is not defined. Did you forget to import 'sqlite3'?
+2025-09-03 14:47:43 | abemigishaz.error | ERROR | log_error:174 | ERROR | {"error_type": "NameError", "error_message": "name 'sqlite3' is not defined", "context": "Receipt verification failed: ABEM-20250903130406-372190", "timestamp": "2025-09-03T14:47:43.946233"}
+Traceback (most recent call last):
+  File "C:\Users\HomePC\ABEMIGISHAZ\web\app.py", line 851, in verify_receipt_public
+    conn.row_factory = sqlite3.Row
+                       ^^^^^^^
+NameError: name 'sqlite3' is not defined. Did you forget to import 'sqlite3'?
+2025-09-03 14:47:52 | abemigishaz.error | ERROR | log_error:174 | ERROR | {"error_type": "FileNotFoundError", "error_message": "[WinError 3] The system cannot find the path specified: 'C:\\\\Users\\\\HomePC\\\\ABEMIGISHAZ\\\\web\\\\qr_codes\\\\qr_ABEM-20250903130406-372190.png'", "context": "Failed to serve QR code: qr_ABEM-20250903130406-372190.png", "timestamp": "2025-09-03T14:47:52.184868"}
+Traceback (most recent call last):
+  File "C:\Users\HomePC\ABEMIGISHAZ\web\app.py", line 813, in serve_qr_code
+    return send_file(qr_file_path, mimetype='image/png')
+  File "C:\Users\HomePC\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\helpers.py", line 504, in send_file
+    return werkzeug.utils.send_file(  # type: ignore[return-value]
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **_prepare_send_file_kwargs(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\HomePC\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\utils.py", line 428, in send_file
+    stat = os.stat(path)
+FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\HomePC\\ABEMIGISHAZ\\web\\qr_codes\\qr_ABEM-20250903130406-372190.png'
+2025-09-03 14:48:20 | abemigishaz.error | ERROR | log_error:174 | ERROR | {"error_type": "NameError", "error_message": "name 'sqlite3' is not defined", "context": "Receipt verification failed: ABEM-20250901152129-283558", "timestamp": "2025-09-03T14:48:20.812164"}
+Traceback (most recent call last):
+  File "C:\Users\HomePC\ABEMIGISHAZ\web\app.py", line 851, in verify_receipt_public
+    conn.row_factory = sqlite3.Row
+                       ^^^^^^^
+NameError: name 'sqlite3' is not defined. Did you forget to import 'sqlite3'?
+2025-09-03 14:48:32 | abemigishaz.error | ERROR | log_error:174 | ERROR | {"error_type": "NameError", "error_message": "name 'sqlite3' is not defined", "context": "Receipt verification failed: ABEM-20250901152129-283558", "timestamp": "2025-09-03T14:48:32.181932"}
+Traceback (most recent call last):
+  File "C:\Users\HomePC\ABEMIGISHAZ\web\app.py", line 851, in verify_receipt_public
+    conn.row_factory = sqlite3.Row
+                       ^^^^^^^
+NameError: name 'sqlite3' is not defined. Did you forget to import 'sqlite3'?

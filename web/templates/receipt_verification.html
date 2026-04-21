@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt Verification - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Receipt Verification System
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                {% if verified %}
+                    <!-- Verified Receipt Display -->
+                    <div class="alert alert-success text-center mb-4">
+                        <i class="fas fa-check-circle fa-3x mb-2"></i>
+                        <h4>✅ Receipt Verified Successfully</h4>
+                        <p class="mb-0">This receipt is authentic and valid in the ABEMIGISHAZ system.</p>
+                    </div>
+                    
+                    <!-- Receipt Details -->
+                    <div class="verification-details">
+                        <h5><i class="fas fa-receipt me-2"></i>Transaction Details</h5>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Receipt Number:</strong>
+                                    <span class="font-monospace text-primary">{{ transaction.receipt_number }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Transaction ID:</strong>
+                                    <span class="font-monospace">{{ transaction.id }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Date:</strong>
+                                    <span>{{ transaction.date | date_format }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Type:</strong>
+                                    <span class="badge bg-{{ 'success' if transaction.type == 'income' else 'danger' }} fs-6">
+                                        <i class="fas fa-arrow-{{ 'up' if transaction.type == 'income' else 'down' }} me-1"></i>
+                                        {{ transaction.type.upper() }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Category:</strong>
+                                    <span>{{ transaction.category_name or 'N/A' }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="detail-item">
+                                    <strong>Amount:</strong>
+                                    <span class="text-{{ 'success' if transaction.type == 'income' else 'danger' }} fw-bold">
+                                        {{ transaction.amount | currency }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        {% if transaction.description %}
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <div class="detail-item">
+                                    <strong>Description:</strong>
+                                    <span>{{ transaction.description }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Verification Info -->
+                    {% if qr_data %}
+                    <div class="mt-4 p-3 border rounded bg-light">
+                        <h6><i class="fas fa-info-circle me-2"></i>Verification Information</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted">
+                                    <strong>System:</strong> {{ qr_data.verification.system }}<br>
+                                    <strong>Generated:</strong> {{ qr_data.verification.generated_at[:19] | replace('T', ' ') }}<br>
+                                    <strong>Checksum:</strong> {{ qr_data.verification.checksum }}
+                                </small>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">
+                                    <strong>Data Version:</strong> {{ qr_data.version }}<br>
+                                    <strong>Currency:</strong> {{ qr_data.transaction.currency }}<br>
+                                    <strong>QR Type:</strong> {{ qr_data.type }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                {% else %}
+                    <!-- Verification Failed -->
+                    <div class="alert alert-danger text-center mb-4">
+                        <i class="fas fa-times-circle fa-3x mb-2"></i>
+                        <h4>❌ Receipt Verification Failed</h4>
+                        <p class="mb-0">{{ error or 'Unable to verify this receipt.' }}</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-muted">
+                            Receipt Number: <strong>{{ receipt_number }}</strong>
+                        </p>
+                        <p>This receipt could not be verified for the following reasons:</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>Receipt may not exist in the system</li>
+                            <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>Receipt number may be incorrect</li>
+                            <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>QR code may be damaged or tampered with</li>
+                            <li><i class="fas fa-exclamation-triangle text-warning me-2"></i>System may be experiencing technical issues</li>
+                        </ul>
+                    </div>
+                {% endif %}
+                
+                <!-- Actions -->
+                <div class="text-center mt-4 pt-3 border-top">
+                    <div class="btn-group" role="group">
+                        <button onclick="history.back()" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Go Back
+                        </button>
+                        {% if verified %}
+                        <a href="{{ url_for('about') }}" class="btn btn-info">
+                            <i class="fas fa-info-circle me-2"></i>About System
+                        </a>
+                        {% endif %}
+                        <button onclick="window.print()" class="btn btn-primary">
+                            <i class="fas fa-print me-2"></i>Print Verification
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Security Notice -->
+                <div class="mt-4 p-3 bg-light border rounded">
+                    <h6><i class="fas fa-shield-alt me-2"></i>Security Notice</h6>
+                    <small class="text-muted">
+                        This verification page is publicly accessible to validate receipt authenticity. 
+                        Receipt verification uses cryptographic checksums and system verification to ensure data integrity. 
+                        For security questions, contact your system administrator.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.detail-item {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.verification-details {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #dee2e6;
+    margin-bottom: 1rem;
+}
+
+@media print {
+    .btn-group, .border-top {
+        display: none !important;
+    }
+    
+    .card {
+        border: 2px solid #000 !important;
+        box-shadow: none !important;
+    }
+    
+    .alert {
+        border: 2px solid #000 !important;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-tachometer-alt me-2"></i>
+            Financial Dashboard
+        </h1>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Total Income</h5>
+                        <h3 class="mb-0">{{ summary.total_income | currency }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-arrow-up fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Total Expenses</h5>
+                        <h3 class="mb-0">{{ summary.total_expense | currency }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-arrow-down fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card bg-{{ 'primary' if summary.balance >= 0 else 'warning' }} text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Net Balance</h5>
+                        <h3 class="mb-0">{{ summary.balance | currency }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-balance-scale fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- This Month Summary -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    {{ current_month }} Summary
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <h6 class="text-muted">Monthly Income</h6>
+                        <h4 class="text-success">{{ monthly_summary.total_income | currency }}</h4>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-muted">Monthly Expenses</h6>
+                        <h4 class="text-danger">{{ monthly_summary.total_expense | currency }}</h4>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-muted">Monthly Net</h6>
+                        <h4 class="text-{{ 'primary' if monthly_summary.balance >= 0 else 'warning' }}">
+                            {{ monthly_summary.balance | currency }}
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('add_transaction') }}" class="btn btn-success btn-lg w-100">
+                            <i class="fas fa-plus-circle d-block mb-1"></i>
+                            Add Transaction
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('view_transactions') }}" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-list d-block mb-1"></i>
+                            View Transactions
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('reports') }}" class="btn btn-info btn-lg w-100">
+                            <i class="fas fa-chart-bar d-block mb-1"></i>
+                            Generate Reports
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('analytics_dashboard') }}" class="btn btn-secondary btn-lg w-100">
+                            <i class="fas fa-chart-line d-block mb-1"></i>
+                            Advanced Analytics
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Transactions -->
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock me-2"></i>
+                    Recent Transactions
+                </h5>
+                <a href="{{ url_for('view_transactions') }}" class="btn btn-sm btn-outline-primary">
+                    View All
+                </a>
+            </div>
+            <div class="card-body">
+                {% if recent_transactions %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in recent_transactions %}
+                                <tr>
+                                    <td>{{ transaction.date | date_format }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if transaction.type == 'income' else 'danger' }}">
+                                            {{ transaction.type.title() }}
+                                        </span>
+                                    </td>
+                                    <td>{{ transaction.category_name or 'N/A' }}</td>
+                                    <td class="text-{{ 'success' if transaction.type == 'income' else 'danger' }}">
+                                        {{ transaction.amount | currency }}
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('view_receipt_online', transaction_id=transaction.id) }}" 
+                                           class="btn btn-sm btn-outline-primary" title="View Receipt">
+                                            <i class="fas fa-receipt"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-inbox fa-3x mb-3"></i>
+                        <p>No transactions yet. <a href="{{ url_for('add_transaction') }}">Add your first transaction</a>!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Category Chart -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    Expense Categories
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="categoryChart" width="300" height="300"></canvas>
+                <div id="chartMessage" class="text-center text-muted" style="display: none;">
+                    <p>No data available for chart</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Load category chart on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadCategoryChart();
+});
+
+function loadCategoryChart() {
+    fetch('/api/category_breakdown?type=expense')
+        .then(response => response.json())
+        .then(data => {
+            if (data.length === 0) {
+                document.getElementById('categoryChart').style.display = 'none';
+                document.getElementById('chartMessage').style.display = 'block';
+                return;
+            }
+            
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+            const labels = data.map(item => item.category);
+            const amounts = data.map(item => item.total_amount);
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: amounts,
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+                            '#9966FF', '#FF9F40', '#FF6384', '#C9CBCF'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 10,
+                                fontSize: 12
+                            }
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading chart:', error);
+            document.getElementById('categoryChart').style.display = 'none';
+            document.getElementById('chartMessage').style.display = 'block';
+        });
+}
+</script>
+{% endblock %}

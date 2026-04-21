@@ -1,0 +1,27 @@
+ABEMIGISHAZ FINANCIAL SYSTEM - SUMMARY REPORT
+============================================================
+Generated on: 2025-08-29 21:56:20
+Period: All Time
+============================================================
+
+FINANCIAL SUMMARY
+------------------------------
+Total Income:    $  676,000.00
+Total Expenses:  $  558,000.00
+------------------------------
+Net Balance:     $  118,000.00
+
+TRANSACTION SUMMARY
+------------------------------
+Income Transactions:         3
+Expense Transactions:        4
+Total Transactions:          7
+
+CATEGORY BREAKDOWN
+--------------------------------------------------
+Category             Type     Amount       Count
+--------------------------------------------------
+Salary               Income   $676,000.00  3
+Miscellaneous        Expense  $518,000.00  2
+Healthcare           Expense  $20,000.00   1
+Transportation       Expense  $20,000.00   1

@@ -1,0 +1,7 @@
+{
+  "web_regular_timeout_minutes": 10080,
+  "default_timeout_minutes": 10080,
+  "warning_before_expiry_minutes": 30,
+  "allow_extension": true,
+  "max_extension_count": 3
+}

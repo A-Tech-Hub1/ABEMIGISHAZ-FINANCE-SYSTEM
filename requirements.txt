@@ -1,0 +1,27 @@
+# ABEMIGISHAZ Financial Management System Requirements
+
+# Web Framework (Required for web interface)
+Flask==2.3.3
+Werkzeug==2.3.7
+Jinja2==3.1.2
+
+# Security (Required for password hashing)
+bcrypt==4.0.1
+
+# QR Code Generation (Required for receipt QR codes)
+qrcode[pil]==7.4.2
+Pillow==10.0.1
+
+# Core Python libraries (included in standard library)
+# sqlite3
+# datetime
+# os
+# sys
+# typing
+
+# Optional: For enhanced functionality (can be installed if needed)
+# pandas==1.5.3  # For advanced data analysis
+# matplotlib==3.7.1  # For charts and graphs
+# fpdf2==2.7.4  # For PDF receipt generation
+# openpyxl==3.1.2  # For Excel report export
+# gunicorn==21.2.0  # For production deployment

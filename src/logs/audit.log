@@ -1,0 +1,2 @@
+2025-08-31 18:43:33 | abemigishaz.audit | INFO | log_user_action:185 | USER_ACTION | {"action": "create_database_backup", "username": null, "timestamp": "2025-08-31T18:43:33.638580", "backup_name": "test_backup_20250831.db", "backup_path": "backups\\test_backup_20250831.db"}
+2025-09-23 15:45:45 | abemigishaz.audit | INFO | log_financial_transaction:149 | FINANCIAL_AUDIT | {"action": "add_income", "transaction_id": 2, "amount": 2345.0, "transaction_type": "income", "username": null, "timestamp": "2025-09-23T15:45:45.719121", "description": "11", "date": "2025-09-23"}

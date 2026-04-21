@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Categories - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-tags me-2"></i>
+            Transaction Categories
+        </h1>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Income Categories -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-arrow-up me-2"></i>
+                    Income Categories
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if income_categories %}
+                    <div class="list-group list-group-flush">
+                        {% for category in income_categories %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ category.name }}</strong>
+                                <br>
+                                <small class="text-muted">ID: {{ category.id }}</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill">
+                                <i class="fas fa-plus-circle"></i>
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-inbox fa-2x mb-3"></i>
+                        <p>No income categories found.</p>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    {{ income_categories | length }} income categories available
+                </small>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Expense Categories -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-arrow-down me-2"></i>
+                    Expense Categories
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if expense_categories %}
+                    <div class="list-group list-group-flush">
+                        {% for category in expense_categories %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ category.name }}</strong>
+                                <br>
+                                <small class="text-muted">ID: {{ category.id }}</small>
+                            </div>
+                            <span class="badge bg-danger rounded-pill">
+                                <i class="fas fa-minus-circle"></i>
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-inbox fa-2x mb-3"></i>
+                        <p>No expense categories found.</p>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    {{ expense_categories | length }} expense categories available
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>
+                    Quick Actions with Categories
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-success">
+                            <i class="fas fa-arrow-up me-2"></i>
+                            Quick Income Entry
+                        </h6>
+                        <div class="row g-2">
+                            {% for category in income_categories[:4] %}
+                            <div class="col-6">
+                                <button type="button" class="btn btn-outline-success w-100" 
+                                        onclick="quickAddTransaction('income', '{{ category.name }}', {{ category.id }})">
+                                    <small>{{ category.name }}</small>
+                                </button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-danger">
+                            <i class="fas fa-arrow-down me-2"></i>
+                            Quick Expense Entry
+                        </h6>
+                        <div class="row g-2">
+                            {% for category in expense_categories[:4] %}
+                            <div class="col-6">
+                                <button type="button" class="btn btn-outline-danger w-100" 
+                                        onclick="quickAddTransaction('expense', '{{ category.name }}', {{ category.id }})">
+                                    <small>{{ category.name }}</small>
+                                </button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('add_transaction') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>
+                        Add New Transaction
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Add Modal -->
+<div class="modal fade" id="quickAddModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-zap me-2"></i>
+                    Quick Add Transaction
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('add_transaction') }}">
+                <div class="modal-body">
+                    <input type="hidden" id="quick_type" name="type">
+                    <input type="hidden" id="quick_category_id" name="category_id">
+                    
+                    <div class="mb-3">
+                        <strong>Category: </strong><span id="quick_category_name" class="text-primary"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="quick_amount" class="form-label fw-bold">Amount *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">UGX</span>
+                            <input type="number" class="form-control" id="quick_amount" name="amount" 
+                                   step="0.01" min="0.01" required placeholder="0.00">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="quick_description" class="form-label">Description</label>
+                        <input type="text" class="form-control" id="quick_description" name="description" 
+                               placeholder="Optional description...">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="quick_date" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="quick_date" name="date">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Add Transaction
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set today's date as default
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('quick_date').value = today;
+});
+
+function quickAddTransaction(type, categoryName, categoryId) {
+    // Set form values
+    document.getElementById('quick_type').value = type;
+    document.getElementById('quick_category_id').value = categoryId;
+    document.getElementById('quick_category_name').textContent = categoryName;
+    
+    // Clear previous values
+    document.getElementById('quick_amount').value = '';
+    document.getElementById('quick_description').value = '';
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('quickAddModal'));
+    modal.show();
+    
+    // Focus on amount field after modal is shown
+    modal._element.addEventListener('shown.bs.modal', function () {
+        document.getElementById('quick_amount').focus();
+    });
+}
+</script>
+{% endblock %}

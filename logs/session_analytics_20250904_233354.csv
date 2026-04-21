@@ -1,0 +1,21 @@
+# ABEMIGISHAZ Session Analytics Report
+# Generated: 2025-09-04 23:33:54
+# Analysis Period: 1 days
+
+## Session Metrics
+Metric,Value
+Total Sessions,2
+Timeout Sessions,1
+Average Duration (minutes),45.00
+Peak Concurrent Users,2
+Most Active Hours,"23"
+
+## User Activity Patterns
+Username,Total Logins,Total Session Time,Timeouts,Extensions,Average Session Time
+testuser1,1,1800,0,1,1800.00
+testuser2,1,3600,1,0,3600.00
+
+## Optimization Recommendations
+Priority,Type,Message
+high,high_timeout_rate,"High timeout rate (50.0%). Consider increasing session timeout."
+info,peak_hours,"Peak activity at 23:00. Monitor session load during this time."

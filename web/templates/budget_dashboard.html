@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Management - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-calculator me-2"></i>
+            Budget Management - {{ current_year }}-{{ "{:02d}".format(current_month) }}
+        </h1>
+    </div>
+</div>
+
+<!-- Budget Status Overview -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Total Budget</h5>
+                        <h3 class="mb-0">{{ budget_status.total_budget | currency }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-wallet fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Total Spent</h5>
+                        <h3 class="mb-0">{{ budget_status.total_actual | currency }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-shopping-cart fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-{{ 'success' if budget_status.remaining >= 0 else 'warning' }} text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Remaining</h5>
+                        <h3 class="mb-0">{{ budget_status.remaining | currency }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-piggy-bank fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title">Utilization</h5>
+                        <h3 class="mb-0">{{ "{:.1f}".format(budget_status.utilization_percentage) }}%</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-chart-pie fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Budget Alerts -->
+{% if alerts %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Budget Alerts ({{ alerts|length }})
+                </h5>
+            </div>
+            <div class="card-body">
+                {% for alert in alerts %}
+                <div class="alert alert-{{ 'danger' if alert.priority == 'high' else 'warning' if alert.priority == 'medium' else 'info' }} mb-2">
+                    <strong>{{ alert.message }}</strong>
+                    <br>
+                    <small>
+                        Budget: {{ alert.budget_amount | currency }} | 
+                        Spent: {{ alert.actual_amount | currency }}
+                        {% if alert.over_amount %}
+                        | Over by: {{ alert.over_amount | currency }}
+                        {% endif %}
+                    </small>
+                </div>
+                {% endfor %}
+                <a href="{{ url_for('budget_alerts') }}" class="btn btn-sm btn-outline-warning">
+                    View All Alerts
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>
+                    Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('set_budget') }}" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-plus-circle d-block mb-1"></i>
+                            Set Budget
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('budget_report') }}" class="btn btn-info btn-lg w-100">
+                            <i class="fas fa-chart-bar d-block mb-1"></i>
+                            View Report
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <button type="button" class="btn btn-secondary btn-lg w-100" data-bs-toggle="modal" data-bs-target="#copyBudgetModal">
+                            <i class="fas fa-copy d-block mb-1"></i>
+                            Copy Budget
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('budget_alerts') }}" class="btn btn-warning btn-lg w-100">
+                            <i class="fas fa-bell d-block mb-1"></i>
+                            View Alerts
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Budget vs Actual Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-table me-2"></i>
+                    Budget vs Actual Spending
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if budget_comparison %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Budget</th>
+                                    <th>Spent</th>
+                                    <th>Remaining</th>
+                                    <th>Usage %</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for category in budget_comparison %}
+                                {% if category.budget_amount > 0 %}
+                                <tr>
+                                    <td>{{ category.category_name }}</td>
+                                    <td>{{ category.budget_amount | currency }}</td>
+                                    <td>{{ category.actual_amount | currency }}</td>
+                                    <td class="text-{{ 'success' if category.remaining_budget >= 0 else 'danger' }}">
+                                        {{ category.remaining_budget | currency }}
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-{{ 'danger' if category.percentage_used >= 100 else 'warning' if category.percentage_used >= 90 else 'success' }}" 
+                                                 role="progressbar" 
+                                                 style="width: {{ category.percentage_used|round|int }}%">
+                                                {{ "{:.1f}".format(category.percentage_used) }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ 'danger' if category.status == 'over_budget' else 'warning' if category.status == 'warning' else 'info' if category.status == 'alert' else 'success' }}">
+                                            {{ category.status_icon }} {{ category.status.replace('_', ' ').title() }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-chart-bar fa-3x mb-3"></i>
+                        <p>No budgets set for this month. <a href="{{ url_for('set_budget') }}">Set your first budget</a>!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Copy Budget Modal -->
+<div class="modal fade" id="copyBudgetModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('copy_budget') }}">
+                <div class="modal-header">
+                    <h5 class="modal-title">Copy Budget</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>From:</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Year</label>
+                                <select name="from_year" class="form-select" required>
+                                    {% for year in range(current_year-2, current_year+2) %}
+                                    <option value="{{ year }}" {% if year == current_year %}selected{% endif %}>{{ year }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Month</label>
+                                <select name="from_month" class="form-select" required>
+                                    {% for month in range(1, 13) %}
+                                    <option value="{{ month }}" {% if month == current_month %}selected{% endif %}>{{ month }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>To:</h6>
+                            <div class="mb-2">
+                                <label class="form-label">Year</label>
+                                <select name="to_year" class="form-select" required>
+                                    {% for year in range(current_year-1, current_year+3) %}
+                                    <option value="{{ year }}" {% if year == current_year %}selected{% endif %}>{{ year }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Month</label>
+                                <select name="to_month" class="form-select" required>
+                                    {% for month in range(1, 13) %}
+                                    <option value="{{ month }}" {% if month == (current_month + 1) if current_month < 12 else 1 %}selected{% endif %}>{{ month }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Copy Budget</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

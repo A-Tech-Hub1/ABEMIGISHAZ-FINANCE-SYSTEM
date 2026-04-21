@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Edit User - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-user-edit me-2"></i>Edit User: {{ user_info.username }}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user me-1"></i>Username
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="username" 
+                               name="username" 
+                               value="{{ user_info.username }}"
+                               readonly
+                               disabled>
+                        <div class="form-text">Username cannot be changed after creation.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label">
+                            <i class="fas fa-id-card me-1"></i>Full Name
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="full_name" 
+                               name="full_name"
+                               value="{{ request.form.full_name or user_info.full_name or '' }}"
+                               placeholder="Enter full name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">
+                            <i class="fas fa-user-tag me-1"></i>Role <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-select" id="role" name="role" required>
+                            {% for role in roles %}
+                            <option value="{{ role.value }}" 
+                                    {{ 'selected' if (request.form.role or user_info.role) == role.value else '' }}>
+                                {{ role.value.upper() }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">
+                            <small>
+                                <strong>Admin:</strong> Full access including user management<br>
+                                <strong>Manager:</strong> All financial features except user management<br>
+                                <strong>User:</strong> Basic financial features<br>
+                                <strong>Viewer:</strong> Read-only access
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" 
+                               class="form-check-input" 
+                               id="is_active" 
+                               name="is_active" 
+                               value="1" 
+                               {{ 'checked' if (request.form.is_active or user_info.is_active) else '' }}
+                               {% if user_info.username == 'admin' %}disabled{% endif %}>
+                        <label class="form-check-label" for="is_active">
+                            <i class="fas fa-user-check me-1"></i>Active User
+                        </label>
+                        <div class="form-text">
+                            {% if user_info.username == 'admin' %}
+                            The admin user cannot be deactivated.
+                            {% else %}
+                            Inactive users cannot log in to the system.
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- User Info Display -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body p-3">
+                                    <h6 class="card-title mb-2">
+                                        <i class="fas fa-info-circle me-1"></i>User Information
+                                    </h6>
+                                    <small class="text-muted">
+                                        <strong>Created:</strong> {{ user_info.created_at[:10] if user_info.created_at else 'Unknown' }}<br>
+                                        <strong>Last Login:</strong> 
+                                        {% if user_info.last_login %}
+                                        {{ user_info.last_login[:16] | replace('T', ' ') }}
+                                        {% else %}
+                                        Never
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body p-3">
+                                    <h6 class="card-title mb-2">
+                                        <i class="fas fa-shield-alt me-1"></i>Current Permissions
+                                    </h6>
+                                    <small class="text-muted">
+                                        {% if user_info.role == 'admin' %}
+                                        All permissions granted
+                                        {% elif user_info.role == 'manager' %}
+                                        Financial features only
+                                        {% elif user_info.role == 'user' %}
+                                        Basic transaction access
+                                        {% elif user_info.role == 'viewer' %}
+                                        Read-only access
+                                        {% endif %}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('manage_users') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to User List
+                        </a>
+                        <div>
+                            {% if can_reset_user_password and user_info.username != current_user.username %}
+                            <a href="{{ url_for('reset_user_password', username=user_info.username) }}" 
+                               class="btn btn-warning me-2">
+                                <i class="fas fa-key me-2"></i>Reset Password
+                            </a>
+                            {% endif %}
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Role selection helper
+    document.getElementById('role').addEventListener('change', function() {
+        var roleDescriptions = {
+            'admin': 'Full system access including user management and all features',
+            'manager': 'Access to all financial features except user management',
+            'user': 'Can add and view transactions, generate basic reports',
+            'viewer': 'Read-only access to view transactions and reports'
+        };
+        
+        var selectedRole = this.value;
+        var helpText = this.parentNode.querySelector('.form-text small');
+        
+        if (selectedRole && roleDescriptions[selectedRole]) {
+            helpText.innerHTML = '<strong>' + selectedRole.toUpperCase() + ':</strong> ' + roleDescriptions[selectedRole];
+        }
+    });
+
+    // Warn about role changes for current user
+    {% if user_info.username == current_user.username %}
+    document.getElementById('role').addEventListener('change', function() {
+        var currentRole = '{{ user_info.role }}';
+        var newRole = this.value;
+        
+        if (newRole !== currentRole) {
+            alert('Warning: You are changing your own role. This may affect your access permissions.');
+        }
+    });
+    {% endif %}
+</script>
+{% endblock %}

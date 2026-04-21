@@ -1,0 +1,25 @@
+2025-08-31 18:43:33 | abemigishaz.app | INFO | log_app_event:115 | Created backup directory: backups
+2025-08-31 18:43:33 | abemigishaz.app | INFO | log_app_event:115 | Starting database backup: test_backup_20250831.db
+2025-08-31 18:43:33 | abemigishaz.app | INFO | log_app_event:115 | ✅ Database backup completed: backups\test_backup_20250831.db
+2025-09-03 14:11:38 | abemigishaz.app | INFO | log_app_event:115 | Created QR codes directory: qr_codes
+2025-09-03 18:11:49 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-23 15:43:30 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-23 15:45:45 | abemigishaz.app | INFO | log_app_event:115 | Adding income transaction | {"amount": 2345.0, "category_id": 2, "username": null}
+2025-09-23 15:45:45 | abemigishaz.app | INFO | log_app_event:115 | Income transaction added successfully | {"transaction_id": 2, "receipt_number": "ABEM-20250923154545-706667"}
+2025-09-23 15:46:54 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-23 15:50:18 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-09-23 15:50:30 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-10-09 19:57:47 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-10-09 19:57:47 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-11-06 08:40:52 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-11-06 08:40:52 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-07 15:53:48 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-07 15:53:48 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-07 15:58:08 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-07 15:58:08 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-13 01:06:19 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-13 01:06:19 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2025-12-22 14:23:17 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2025-12-22 14:23:17 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully
+2026-04-21 21:45:58 | abemigishaz.app | INFO | log_app_event:115 | TransactionManager initialized successfully
+2026-04-21 21:45:58 | abemigishaz.app | INFO | log_app_event:115 | Budget management tables initialized successfully

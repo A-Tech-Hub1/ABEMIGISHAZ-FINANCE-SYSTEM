@@ -1,0 +1,710 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard - ABEMIGISHAZ{% endblock %}
+
+{% block extra_css %}
+<style>
+.analytics-card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.analytics-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-bottom: 20px;
+}
+
+.chart-container canvas {
+    max-height: 300px;
+}
+
+.health-score-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+}
+
+.health-indicator {
+    font-size: 24px;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.metric-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.metric-label {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.trend-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.trend-improving {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.trend-declining {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.trend-stable {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 40px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-chart-line me-2"></i>
+            Analytics Dashboard
+        </h1>
+    </div>
+</div>
+
+<!-- Financial Health Score -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card analytics-card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-heartbeat me-2"></i>
+                    Financial Health Overview
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="health-score-ring">
+                            <canvas id="healthScoreChart" width="120" height="120"></canvas>
+                            <div class="health-indicator">
+                                <div id="healthScore">--</div>
+                                <small>Score</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="metric-card bg-success">
+                                    <div class="metric-value" id="savingsRate">--%</div>
+                                    <div class="metric-label">Savings Rate</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="metric-card bg-info">
+                                    <div class="metric-value" id="expenseRatio">--%</div>
+                                    <div class="metric-label">Expense Ratio</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h6>Financial Trend</h6>
+                                    <span id="financialTrend" class="trend-indicator">
+                                        <i class="fas fa-circle"></i>
+                                        Loading...
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card analytics-card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-week me-2"></i>
+                    Weekly Spending Pattern
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="weeklyPatternChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Monthly Trends -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card analytics-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>
+                    12-Month Financial Trends
+                </h5>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-sm btn-outline-primary active" id="btn6Months" onclick="loadTrendsChart(6)">6M</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="btn12Months" onclick="loadTrendsChart(12)">12M</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="btn24Months" onclick="loadTrendsChart(24)">24M</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="monthlyTrendsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Category Analysis -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card analytics-card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie me-2"></i>
+                    Income Distribution
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="incomeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card analytics-card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-doughnut me-2"></i>
+                    Expense Breakdown
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Daily Spending Pattern -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card analytics-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Daily Spending Pattern (Last 30 Days)
+                </h5>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="loadDailyPattern(7)">7D</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary active" id="btnDaily30" onclick="loadDailyPattern(30)">30D</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="loadDailyPattern(90)">90D</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="height: 350px;">
+                    <canvas id="dailySpendingChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row">
+    <div class="col-12">
+        <div class="card analytics-card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-tools me-2"></i>
+                    Analytics Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-2">
+                        <button class="btn btn-primary btn-lg w-100" onclick="refreshAllCharts()">
+                            <i class="fas fa-sync-alt d-block mb-1"></i>
+                            Refresh Charts
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('reports') }}" class="btn btn-info btn-lg w-100">
+                            <i class="fas fa-file-alt d-block mb-1"></i>
+                            Generate Report
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <div class="dropdown">
+                            <button class="btn btn-success btn-lg w-100 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-download d-block mb-1"></i>
+                                Export Data
+                            </button>
+                            <ul class="dropdown-menu w-100">
+                                <li><a class="dropdown-item" href="{{ url_for('export_analytics_pdf') }}">
+                                    <i class="fas fa-file-pdf me-2 text-danger"></i>Analytics PDF
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('export_analytics_data') }}">
+                                    <i class="fas fa-table me-2"></i>Analytics CSV
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('export_transactions_excel') }}">
+                                    <i class="fas fa-file-excel me-2 text-success"></i>Transactions CSV
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('export_financial_summary') }}">
+                                    <i class="fas fa-file-code me-2 text-info"></i>Summary JSON
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg w-100">
+                            <i class="fas fa-tachometer-alt d-block mb-1"></i>
+                            Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let charts = {};
+let currentTrendsMonths = 12;
+
+// Initialize all charts when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    loadAllCharts();
+});
+
+function loadAllCharts() {
+    loadFinancialHealth();
+    loadTrendsChart(12);
+    loadCategoryCharts();
+    loadWeeklyPattern();
+    loadDailyPattern(30);
+}
+
+function loadFinancialHealth() {
+    fetch('/api/financial_health')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                console.error('Error loading financial health:', data.error);
+                return;
+            }
+            
+            // Update metrics
+            document.getElementById('savingsRate').textContent = data.savings_rate + '%';
+            document.getElementById('expenseRatio').textContent = data.expense_ratio + '%';
+            document.getElementById('healthScore').textContent = data.health_score;
+            
+            // Update trend indicator
+            const trendElement = document.getElementById('financialTrend');
+            trendElement.className = `trend-indicator trend-${data.trend}`;
+            
+            let trendIcon = 'fas fa-circle';
+            let trendText = data.trend.charAt(0).toUpperCase() + data.trend.slice(1);
+            
+            if (data.trend === 'improving') {
+                trendIcon = 'fas fa-arrow-up';
+            } else if (data.trend === 'declining') {
+                trendIcon = 'fas fa-arrow-down';
+            } else if (data.trend === 'stable') {
+                trendIcon = 'fas fa-minus';
+            }
+            
+            trendElement.innerHTML = `<i class="${trendIcon}"></i> ${trendText}`;
+            
+            // Create health score donut chart
+            const ctx = document.getElementById('healthScoreChart').getContext('2d');
+            
+            if (charts.healthScore) {
+                charts.healthScore.destroy();
+            }
+            
+            charts.healthScore = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [data.health_score, 100 - data.health_score],
+                        backgroundColor: [
+                            data.health_score >= 70 ? '#28a745' : 
+                            data.health_score >= 40 ? '#ffc107' : '#dc3545',
+                            '#e9ecef'
+                        ],
+                        borderWidth: 0,
+                        cutout: '70%'
+                    }]
+                },
+                options: {
+                    responsive: false,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading financial health:', error);
+        });
+}
+
+function loadTrendsChart(months) {
+    currentTrendsMonths = months;
+    
+    // Update active button
+    document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(`btn${months}Months`).classList.add('active');
+    
+    fetch(`/api/monthly_trends?months=${months}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                console.error('Error loading trends:', data.error);
+                return;
+            }
+            
+            const ctx = document.getElementById('monthlyTrendsChart').getContext('2d');
+            
+            if (charts.monthlyTrends) {
+                charts.monthlyTrends.destroy();
+            }
+            
+            charts.monthlyTrends = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        {
+                            label: 'Income',
+                            data: data.income,
+                            borderColor: '#28a745',
+                            backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                            fill: false,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Expenses',
+                            data: data.expenses,
+                            borderColor: '#dc3545',
+                            backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                            fill: false,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Net Income',
+                            data: data.net,
+                            borderColor: '#007bff',
+                            backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'UGX ' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading trends chart:', error);
+        });
+}
+
+function loadCategoryCharts() {
+    // Load income categories
+    fetch('/api/category_breakdown?type=income')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                console.error('Error loading income categories:', data.error);
+                return;
+            }
+            
+            const ctx = document.getElementById('incomeChart').getContext('2d');
+            
+            if (charts.income) {
+                charts.income.destroy();
+            }
+            
+            charts.income = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.map(item => item.category),
+                    datasets: [{
+                        data: data.map(item => item.total_amount),
+                        backgroundColor: [
+                            '#28a745', '#20c997', '#17a2b8', '#6f42c1',
+                            '#e83e8c', '#fd7e14', '#ffc107', '#6c757d'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': UGX ' + context.parsed.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading income chart:', error);
+        });
+    
+    // Load expense categories
+    fetch('/api/category_breakdown?type=expense')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                console.error('Error loading expense categories:', data.error);
+                return;
+            }
+            
+            const ctx = document.getElementById('expenseChart').getContext('2d');
+            
+            if (charts.expense) {
+                charts.expense.destroy();
+            }
+            
+            charts.expense = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.map(item => item.category),
+                    datasets: [{
+                        data: data.map(item => item.total_amount),
+                        backgroundColor: [
+                            '#dc3545', '#fd7e14', '#ffc107', '#28a745',
+                            '#20c997', '#17a2b8', '#6f42c1', '#e83e8c'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': UGX ' + context.parsed.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading expense chart:', error);
+        });
+}
+
+function loadWeeklyPattern() {
+    fetch('/api/spending_pattern?type=weekly&days=30')
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                console.error('Error loading weekly pattern:', data.error);
+                return;
+            }
+            
+            const ctx = document.getElementById('weeklyPatternChart').getContext('2d');
+            
+            if (charts.weeklyPattern) {
+                charts.weeklyPattern.destroy();
+            }
+            
+            charts.weeklyPattern = new Chart(ctx, {
+                type: 'polarArea',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        data: data.amounts,
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0',
+                            '#9966FF', '#FF9F40', '#FF6384'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': UGX ' + context.parsed.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading weekly pattern:', error);
+        });
+}
+
+function loadDailyPattern(days) {
+    // Update active button
+    document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+    
+    fetch(`/api/spending_pattern?type=daily&days=${days}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                console.error('Error loading daily pattern:', data.error);
+                return;
+            }
+            
+            const ctx = document.getElementById('dailySpendingChart').getContext('2d');
+            
+            if (charts.dailySpending) {
+                charts.dailySpending.destroy();
+            }
+            
+            charts.dailySpending = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Daily Spending',
+                        data: data.amounts,
+                        backgroundColor: 'rgba(220, 53, 69, 0.8)',
+                        borderColor: '#dc3545',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'UGX ' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                maxTicksLimit: 10
+                            }
+                        }
+                    }
+                }
+            });
+        })
+        .catch(error => {
+            console.error('Error loading daily pattern:', error);
+        });
+}
+
+function refreshAllCharts() {
+    // Show loading indicator
+    const refreshBtn = document.querySelector('button[onclick="refreshAllCharts()"]');
+    const originalText = refreshBtn.innerHTML;
+    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin d-block mb-1"></i>Refreshing...';
+    refreshBtn.disabled = true;
+    
+    setTimeout(() => {
+        loadAllCharts();
+        refreshBtn.innerHTML = originalText;
+        refreshBtn.disabled = false;
+    }, 1000);
+}
+
+</script>
+{% endblock %}

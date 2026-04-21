@@ -1,0 +1,52 @@
+{
+  "users": {
+    "admin": {
+      "id": "6c614e21-d62e-46c1-812c-af4842ecc2fb",
+      "password_hash": "$2b$12$dc6e69HEsU1KF6gqORfvE.Gu.Nt5RHoBdFGkViDTengbQrGCoPy5u",
+      "role": "admin",
+      "full_name": "System Administrator",
+      "email": "admin@abemigishaz.local",
+      "created_at": "2025-08-30T23:38:06.100292",
+      "created_by": "demo_system",
+      "last_login": "2025-09-23T15:40:25.246021",
+      "is_active": true,
+      "cost_factor": 12
+    },
+    "manager1": {
+      "id": "04d70abb-7ab1-45b4-9ad2-40549d5b7128",
+      "password_hash": "$2b$12$HHmMVA./MUhzGwihm.iSa.x3WY0gz8h7lshtyqE4qwMl0t4.bo6Kq",
+      "role": "manager",
+      "full_name": "Finance Manager",
+      "email": "manager@abemigishaz.local",
+      "created_at": "2025-08-30T23:38:06.429951",
+      "created_by": "demo_system",
+      "last_login": "2025-09-23T15:40:25.549666",
+      "is_active": true,
+      "cost_factor": 12
+    },
+    "user1": {
+      "id": "a4442d8f-8d46-4d7f-b089-0653e855ad67",
+      "password_hash": "$2b$12$/nINMq/vKEuyiLL.qoVpBO36fB8o.HjX.eLbMB43ZxoJ/kWJ6aW46",
+      "role": "user",
+      "full_name": "John Doe",
+      "email": "john@abemigishaz.local",
+      "created_at": "2025-08-30T23:38:06.714950",
+      "created_by": "demo_system",
+      "last_login": "2025-09-23T15:40:25.817285",
+      "is_active": true,
+      "cost_factor": 12
+    },
+    "viewer1": {
+      "id": "b8a0bcba-689e-471c-ab5a-c5a2a3525efa",
+      "password_hash": "$2b$12$u9gMfb3EpiUtB/.AYsuECO0tWdzuKSZaG7H09Jd1Eg1dUx24zVMkG",
+      "role": "viewer",
+      "full_name": "Jane Smith",
+      "email": "jane@abemigishaz.local",
+      "created_at": "2025-08-30T23:38:06.972316",
+      "created_by": "demo_system",
+      "last_login": "2025-09-23T15:40:26.080141",
+      "is_active": true,
+      "cost_factor": 12
+    }
+  }
+}

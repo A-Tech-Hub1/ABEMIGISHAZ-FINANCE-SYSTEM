@@ -1,0 +1,24 @@
+ABEMIGISHAZ FINANCIAL SYSTEM - SUMMARY REPORT
+============================================================
+Generated on: 2025-09-03 15:21:15
+Period: 2025-09-03 to 2025-09-03
+============================================================
+
+FINANCIAL SUMMARY
+------------------------------
+Total Income:    $        0.00
+Total Expenses:  $    5,000.00
+------------------------------
+Net Loss:     $    5,000.00
+
+TRANSACTION SUMMARY
+------------------------------
+Income Transactions:         0
+Expense Transactions:        1
+Total Transactions:          1
+
+CATEGORY BREAKDOWN
+--------------------------------------------------
+Category             Type     Amount       Count
+--------------------------------------------------
+Healthcare           Expense  $5,000.00    1

@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}Add Transaction - ABEMIGISHAZ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-plus-circle me-2"></i>
+            Add Transaction
+        </h1>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-money-bill-wave me-2"></i>
+                    New Financial Transaction
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" id="transactionForm">
+                    <!-- Transaction Type -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Transaction Type *</label>
+                        <div class="btn-group w-100" role="group" aria-label="Transaction Type">
+                            <input type="radio" class="btn-check" name="type" id="income" value="income" checked>
+                            <label class="btn btn-outline-success" for="income">
+                                <i class="fas fa-arrow-up me-2"></i>Income
+                            </label>
+                            
+                            <input type="radio" class="btn-check" name="type" id="expense" value="expense">
+                            <label class="btn btn-outline-danger" for="expense">
+                                <i class="fas fa-arrow-down me-2"></i>Expense
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Amount -->
+                    <div class="mb-3">
+                        <label for="amount" class="form-label fw-bold">Amount *</label>
+                        <div class="input-group">
+                            <span class="input-group-text">UGX</span>
+                            <input type="number" class="form-control" id="amount" name="amount" 
+                                   step="0.01" min="0.01" required placeholder="0.00">
+                        </div>
+                    </div>
+                    
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label fw-bold">Category *</label>
+                        <select class="form-select" id="category_id" name="category_id" required>
+                            <option value="">Select a category...</option>
+                            <!-- Income categories (shown when income is selected) -->
+                            <optgroup label="Income Categories" id="income_categories">
+                                {% for category in income_categories %}
+                                <option value="{{ category.id }}">{{ category.name }}</option>
+                                {% endfor %}
+                            </optgroup>
+                            <!-- Expense categories (shown when expense is selected) -->
+                            <optgroup label="Expense Categories" id="expense_categories" style="display: none;">
+                                {% for category in expense_categories %}
+                                <option value="{{ category.id }}">{{ category.name }}</option>
+                                {% endfor %}
+                            </optgroup>
+                        </select>
+                    </div>
+                    
+                    <!-- Income Source (shown only for income transactions) -->
+                    <div class="mb-3" id="income_source_section" style="display: none;">
+                        <label for="income_source_id" class="form-label fw-bold">Income Source</label>
+                        <select class="form-select" id="income_source_id" name="income_source_id">
+                            <option value="">Select income source...</option>
+                            {% for source in income_sources %}
+                                <option value="{{ source.id }}" 
+                                        data-is-debt="{{ source.is_debt|lower }}" 
+                                        {% if source.is_debt %}class="text-warning" style="font-weight: bold;"{% endif %}>
+                                    {% if source.is_debt %}🔴 BORROWING: {% endif %}{{ source.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">
+                            <small>💡 Select the source of this income. 
+                                <span class="text-warning">Borrowing/debt options are marked in red.</span>
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-bold">Description</label>
+                        <textarea class="form-control" id="description" name="description" 
+                                rows="3" placeholder="Optional description of the transaction..."></textarea>
+                    </div>
+                    
+                    <!-- Date -->
+                    <div class="mb-4">
+                        <label for="date" class="form-label fw-bold">Date</label>
+                        <input type="date" class="form-control" id="date" name="date">
+                        <div class="form-text">Leave empty to use today's date</div>
+                    </div>
+                    
+                    <!-- Submit Buttons -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Add Transaction
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Add Buttons -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-zap me-2"></i>
+                    Quick Add Common Transactions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Quick Income Buttons -->
+                    <div class="col-md-6">
+                        <h6 class="text-success"><i class="fas fa-arrow-up me-2"></i>Quick Income</h6>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-success" onclick="quickAdd('income', 'Salary')">
+                                <i class="fas fa-briefcase me-2"></i>Salary Payment
+                            </button>
+                            <button type="button" class="btn btn-outline-success" onclick="quickAdd('income', 'Business Income')">
+                                <i class="fas fa-business-time me-2"></i>Business Income
+                            </button>
+                            <!-- Borrowing Options -->
+                            <hr class="my-2">
+                            <h6 class="text-warning small"><i class="fas fa-exclamation-triangle me-2"></i>Borrowing</h6>
+                            <button type="button" class="btn btn-outline-warning" onclick="quickAddBorrowing('income', 'Salary', 'Loan/Borrowing')">
+                                <i class="fas fa-hand-holding-usd me-2"></i>Loan/Bank Borrowing
+                            </button>
+                            <button type="button" class="btn btn-outline-warning" onclick="quickAddBorrowing('income', 'Salary', 'Credit/Advance')">
+                                <i class="fas fa-credit-card me-2"></i>Credit/Cash Advance
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Expense Buttons -->
+                    <div class="col-md-6">
+                        <h6 class="text-danger"><i class="fas fa-arrow-down me-2"></i>Quick Expense</h6>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-danger" onclick="quickAdd('expense', 'Food & Dining')">
+                                <i class="fas fa-utensils me-2"></i>Food & Dining
+                            </button>
+                            <button type="button" class="btn btn-outline-danger" onclick="quickAdd('expense', 'Transportation')">
+                                <i class="fas fa-car me-2"></i>Transportation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set today's date as default
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').value = today;
+    
+    // Update categories based on transaction type
+    updateCategories();
+});
+
+// Handle transaction type change
+document.querySelectorAll('input[name="type"]').forEach(radio => {
+    radio.addEventListener('change', updateCategories);
+});
+
+function updateCategories() {
+    const selectedType = document.querySelector('input[name="type"]:checked').value;
+    const incomeCategories = document.getElementById('income_categories');
+    const expenseCategories = document.getElementById('expense_categories');
+    const categorySelect = document.getElementById('category_id');
+    const incomeSourceSection = document.getElementById('income_source_section');
+    const incomeSourceSelect = document.getElementById('income_source_id');
+    
+    // Reset selections
+    categorySelect.value = '';
+    incomeSourceSelect.value = '';
+    
+    if (selectedType === 'income') {
+        // Show income elements
+        incomeCategories.style.display = 'block';
+        expenseCategories.style.display = 'none';
+        incomeSourceSection.style.display = 'block';
+        
+        // Enable income options
+        incomeCategories.querySelectorAll('option').forEach(opt => opt.disabled = false);
+        expenseCategories.querySelectorAll('option').forEach(opt => opt.disabled = true);
+    } else {
+        // Show expense elements, hide income source
+        incomeCategories.style.display = 'none';
+        expenseCategories.style.display = 'block';
+        incomeSourceSection.style.display = 'none';
+        
+        // Enable expense options
+        incomeCategories.querySelectorAll('option').forEach(opt => opt.disabled = true);
+        expenseCategories.querySelectorAll('option').forEach(opt => opt.disabled = false);
+    }
+}
+
+function quickAdd(type, categoryName) {
+    // Set transaction type
+    document.getElementById(type).checked = true;
+    updateCategories();
+    
+    // Find and select category
+    const categorySelect = document.getElementById('category_id');
+    const options = categorySelect.querySelectorAll('option');
+    
+    for (let option of options) {
+        if (option.text === categoryName) {
+            categorySelect.value = option.value;
+            break;
+        }
+    }
+    
+    // Focus on amount field
+    document.getElementById('amount').focus();
+}
+
+// Quick add with income source (for borrowing)
+function quickAddBorrowing(type, categoryName, incomeSourceName) {
+    // Set transaction type
+    document.getElementById(type).checked = true;
+    updateCategories();
+    
+    // Find and select category
+    const categorySelect = document.getElementById('category_id');
+    const categoryOptions = categorySelect.querySelectorAll('option');
+    
+    for (let option of categoryOptions) {
+        if (option.text === categoryName) {
+            categorySelect.value = option.value;
+            break;
+        }
+    }
+    
+    // Find and select income source
+    const incomeSourceSelect = document.getElementById('income_source_id');
+    const incomeSourceOptions = incomeSourceSelect.querySelectorAll('option');
+    
+    for (let option of incomeSourceOptions) {
+        if (option.text.includes(incomeSourceName)) {
+            incomeSourceSelect.value = option.value;
+            break;
+        }
+    }
+    
+    // Show warning for debt-based income
+    const selectedOption = incomeSourceSelect.options[incomeSourceSelect.selectedIndex];
+    if (selectedOption && selectedOption.dataset.isDebt === 'true') {
+        // Add visual feedback for borrowing
+        document.getElementById('amount').style.borderColor = '#ffc107';
+        document.getElementById('amount').style.boxShadow = '0 0 0 0.2rem rgba(255, 193, 7, 0.25)';
+        
+        // Set default description for borrowing
+        const descriptionField = document.getElementById('description');
+        if (!descriptionField.value) {
+            descriptionField.placeholder = 'Enter details about this loan/borrowing (lender, terms, etc.)';
+        }
+    }
+    
+    // Focus on amount field
+    document.getElementById('amount').focus();
+}
+
+// Form validation
+document.getElementById('transactionForm').addEventListener('submit', function(e) {
+    const amount = parseFloat(document.getElementById('amount').value);
+    const categoryId = document.getElementById('category_id').value;
+    
+    if (amount <= 0) {
+        e.preventDefault();
+        alert('Please enter a positive amount.');
+        return;
+    }
+    
+    if (!categoryId) {
+        e.preventDefault();
+        alert('Please select a category.');
+        return;
+    }
+});
+</script>
+{% endblock %}
